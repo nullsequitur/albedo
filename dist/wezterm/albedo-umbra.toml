@@ -1,0 +1,19 @@
+# nullsequitur/albedo — Umbra (dark)
+[metadata]
+name = "Albedo Umbra"
+author = "Lampros Trifyllis (nullsequitur)"
+origin_url = "https://github.com/nullsequitur/albedo"
+
+[colors]
+foreground = "#EBEBF5"
+background = "#171723"
+cursor_bg = "#C683C7"
+cursor_fg = "#171723"
+cursor_border = "#C683C7"
+selection_fg = "#EBEBF5"
+selection_bg = "#37304D"
+scrollbar_thumb = "#33334B"
+split = "#33334B"
+
+ansi = ["#272739", "#DE7A81", "#83C385", "#E5BC6C", "#61B5EB", "#A98AE1", "#5EC9B7", "#BBBDD5"]
+brights = ["#8284A6", "#DF5C6B", "#61B966", "#E0A92C", "#1DA7EE", "#9F72E5", "#20BDA8", "#EBEBF5"]

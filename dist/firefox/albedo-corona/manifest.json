@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "version": "1.0.0",
+  "name": "Albedo Corona",
+  "description": "Outer solar atmosphere visible during totality. Bright warm ivory canvas with near-black text.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "albedo-corona@nullsequitur.com",
+      "strict_min_version": "60.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#E5E3DD",
+      "frame_inactive": "#EDECE7",
+      "toolbar": "#FEFDFA",
+      "tab_text": "#131420",
+      "tab_background_text": "#54576D",
+      "tab_line": "#562E8B",
+      "tab_selected": "#FEFDFA",
+      "toolbar_field": "#F6F4F1",
+      "toolbar_field_text": "#131420",
+      "toolbar_field_border": "#C8C5BD",
+      "toolbar_field_border_focus": "#562E8B",
+      "toolbar_field_highlight": "#E3DCE8",
+      "toolbar_field_highlight_text": "#131420",
+      "toolbar_top_separator": "#C8C5BD",
+      "toolbar_bottom_separator": "#C8C5BD",
+      "bookmark_text": "#2C2F45",
+      "icons": "#2C2F45",
+      "icons_attention": "#562E8B",
+      "popup": "#EDECE7",
+      "popup_text": "#131420",
+      "popup_border": "#C8C5BD",
+      "popup_highlight": "#D9D7D0",
+      "popup_highlight_text": "#131420",
+      "sidebar": "#EDECE7",
+      "sidebar_text": "#2C2F45",
+      "sidebar_border": "#C8C5BD",
+      "sidebar_highlight": "#D9D7D0",
+      "sidebar_highlight_text": "#131420",
+      "ntp_background": "#FEFDFA",
+      "ntp_text": "#131420"
+    }
+  }
+}

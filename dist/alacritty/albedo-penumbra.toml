@@ -1,0 +1,32 @@
+# nullsequitur/albedo — Penumbra (dark)
+[colors.primary]
+background = "#222231"
+foreground = "#EDEDF6"
+
+[colors.cursor]
+text = "#222231"
+cursor = "#CB8BCC"
+
+[colors.selection]
+text = "#EDEDF6"
+background = "#413B59"
+
+[colors.normal]
+black = "#333348"
+red = "#E08188"
+green = "#8BC78C"
+yellow = "#E9C276"
+blue = "#6DBBEE"
+magenta = "#AF92E5"
+cyan = "#69CEBD"
+white = "#C1C3DB"
+
+[colors.bright]
+black = "#8E90B0"
+red = "#E06471"
+green = "#6ABD6D"
+yellow = "#E4AF3C"
+blue = "#35ADF1"
+magenta = "#A57BE8"
+cyan = "#21C4AF"
+white = "#EDEDF6"

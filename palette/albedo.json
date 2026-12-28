@@ -1,0 +1,218 @@
+{
+  "name": "albedo",
+  "version": "1.0.0",
+  "author": "Lampros Trifyllis (nullsequitur)",
+  "license": "MIT",
+  "repository": "https://github.com/nullsequitur/albedo",
+  "description": "Four eclipse-inspired color schemes built on a shared 26-token palette calibrated in OKLCH.",
+  "roles": {
+    "neutrals": {
+      "bg0": "Window chrome, deepest background layer",
+      "bg1": "Sidebars, secondary panels, activity bars",
+      "base": "Primary canvas and editor background",
+      "surface0": "Code blocks, inputs, cursor line, cards",
+      "surface1": "Hover surfaces, active selections",
+      "surface2": "Hairline borders, structural dividers",
+      "overlay0": "Inactive borders, subtle rules",
+      "overlay1": "Line numbers, gutters, guides",
+      "overlay2": "Comments (at least 4.5:1 on base and surface0)",
+      "subtext0": "Operators, punctuation, muted labels",
+      "subtext1": "Subheadings, secondary copy, metadata",
+      "text": "Primary body ink and foreground"
+    },
+    "accents": {
+      "amethyst": "Keywords, control flow, primary UI accent",
+      "violet": "Decorators, macros, lifetimes, preprocessor",
+      "indigo": "Links, active line numbers, hints",
+      "sapphire": "Properties, fields, attributes, JSON keys",
+      "sky": "Secondary cyan accent",
+      "teal": "Types, classes, interfaces, info diagnostics",
+      "sage": "Strings, success states, git diff additions",
+      "gold": "Functions and methods",
+      "amber": "Numbers, constants, warnings, diff hunks",
+      "copper": "Escapes, regex, markdown quotes, CSS units",
+      "coral": "Urgent tags, search substitution",
+      "crimson": "Errors, exceptions, git diff deletions",
+      "maroon": "Function parameters, markup emphasis",
+      "rose": "self/this receivers, cursor accent"
+    }
+  },
+  "flavors": {
+    "umbra": {
+      "id": "albedo-umbra",
+      "slug": "umbra",
+      "label": "Umbra",
+      "mode": "dark",
+      "reflectance": 0.01,
+      "summary": "Shadow region where direct light is fully blocked. Deep dark slate canvas with light text.",
+      "copy": {
+        "eclipse": "Shadow region where direct light is fully blocked.",
+        "palette": "Deep dark slate canvas with light text.",
+        "lighting": "Dark rooms and night"
+      },
+      "accentFg": "#11111A",
+      "neutrals": {
+        "bg0": "#0B0B14",
+        "bg1": "#11111C",
+        "base": "#171723",
+        "surface0": "#1E1E2C",
+        "surface1": "#272739",
+        "surface2": "#33334B",
+        "overlay0": "#4C4D6A",
+        "overlay1": "#66678A",
+        "overlay2": "#8284A6",
+        "subtext0": "#9597B6",
+        "subtext1": "#BBBDD5",
+        "text": "#EBEBF5"
+      },
+      "accents": {
+        "amethyst": "#A98AE1",
+        "violet": "#9CA1F4",
+        "indigo": "#6A98E5",
+        "sapphire": "#61B5EB",
+        "sky": "#65D6EC",
+        "teal": "#5EC9B7",
+        "sage": "#83C385",
+        "gold": "#E5BC6C",
+        "amber": "#E2A25F",
+        "copper": "#DB885A",
+        "coral": "#F49B87",
+        "crimson": "#DE7A81",
+        "maroon": "#EF96BE",
+        "rose": "#C683C7"
+      }
+    },
+    "penumbra": {
+      "id": "albedo-penumbra",
+      "slug": "penumbra",
+      "label": "Penumbra",
+      "mode": "dark",
+      "reflectance": 0.02,
+      "summary": "Outer shadow where light is partly blocked. Lifted dark slate canvas with softer contrast.",
+      "copy": {
+        "eclipse": "Outer shadow where light is partly blocked.",
+        "palette": "Lifted dark slate canvas with softer contrast.",
+        "lighting": "Everyday indoor dark"
+      },
+      "accentFg": "#151520",
+      "neutrals": {
+        "bg0": "#151520",
+        "bg1": "#1B1B29",
+        "base": "#222231",
+        "surface0": "#29293A",
+        "surface1": "#333348",
+        "surface2": "#40405B",
+        "overlay0": "#595A78",
+        "overlay1": "#717396",
+        "overlay2": "#8E90B0",
+        "subtext0": "#9EA0BE",
+        "subtext1": "#C1C3DB",
+        "text": "#EDEDF6"
+      },
+      "accents": {
+        "amethyst": "#AF92E5",
+        "violet": "#A4AAF6",
+        "indigo": "#719DE6",
+        "sapphire": "#6DBBEE",
+        "sky": "#70DBF0",
+        "teal": "#69CEBD",
+        "sage": "#8BC78C",
+        "gold": "#E9C276",
+        "amber": "#E6A96A",
+        "copper": "#DF9065",
+        "coral": "#F7A492",
+        "crimson": "#E08188",
+        "maroon": "#F39FC4",
+        "rose": "#CB8BCC"
+      }
+    },
+    "antumbra": {
+      "id": "albedo-antumbra",
+      "slug": "antumbra",
+      "label": "Antumbra",
+      "mode": "light",
+      "reflectance": 0.94,
+      "summary": "Shadow region past the umbra where the Sun appears as a bright ring. Warm cream paper canvas with dark slate text.",
+      "copy": {
+        "eclipse": "Shadow region past the umbra where the Sun appears as a bright ring.",
+        "palette": "Warm cream paper canvas with dark slate text.",
+        "lighting": "Warm daytime"
+      },
+      "accentFg": "#FAF9F5",
+      "neutrals": {
+        "bg0": "#E1DDD2",
+        "bg1": "#EAE6DB",
+        "base": "#FBF8EF",
+        "surface0": "#F2EFE6",
+        "surface1": "#D5D1C5",
+        "surface2": "#C5C0B3",
+        "overlay0": "#A7A49B",
+        "overlay1": "#868583",
+        "overlay2": "#696B7E",
+        "subtext0": "#585B71",
+        "subtext1": "#32354C",
+        "text": "#1B1C2B"
+      },
+      "accents": {
+        "amethyst": "#59318F",
+        "violet": "#4F4DAF",
+        "indigo": "#194897",
+        "sapphire": "#166E9D",
+        "sky": "#0F606D",
+        "teal": "#147669",
+        "sage": "#1C6A24",
+        "gold": "#886513",
+        "amber": "#7B4B0D",
+        "copper": "#9D4D19",
+        "coral": "#8A2917",
+        "crimson": "#A23343",
+        "maroon": "#852357",
+        "rose": "#8D3E90"
+      }
+    },
+    "corona": {
+      "id": "albedo-corona",
+      "slug": "corona",
+      "label": "Corona",
+      "mode": "light",
+      "reflectance": 0.98,
+      "summary": "Outer solar atmosphere visible during totality. Bright warm ivory canvas with near-black text.",
+      "copy": {
+        "eclipse": "Outer solar atmosphere visible during totality.",
+        "palette": "Bright warm ivory canvas with near-black text.",
+        "lighting": "Bright sunlit spaces"
+      },
+      "accentFg": "#FFFFFF",
+      "neutrals": {
+        "bg0": "#E5E3DD",
+        "bg1": "#EDECE7",
+        "base": "#FEFDFA",
+        "surface0": "#F6F4F1",
+        "surface1": "#D9D7D0",
+        "surface2": "#C8C5BD",
+        "overlay0": "#A9A7A1",
+        "overlay1": "#888785",
+        "overlay2": "#6C6F84",
+        "subtext0": "#54576D",
+        "subtext1": "#2C2F45",
+        "text": "#131420"
+      },
+      "accents": {
+        "amethyst": "#562E8B",
+        "violet": "#4C4AAB",
+        "indigo": "#154592",
+        "sapphire": "#156A98",
+        "sky": "#0D5C69",
+        "teal": "#137568",
+        "sage": "#196723",
+        "gold": "#8C6815",
+        "amber": "#77480C",
+        "copper": "#984A16",
+        "coral": "#852614",
+        "crimson": "#9E3040",
+        "maroon": "#802054",
+        "rose": "#893B8C"
+      }
+    }
+  }
+}

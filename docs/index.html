@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="albedo-umbra">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Albedo · Eclipse-Inspired Color System</title>
+  <meta name="description" content="Four eclipse-inspired color schemes built on a shared 26-token palette calibrated in OKLCH." />
+  <link rel="canonical" href="https://albedo.nullsequitur.com/" />
+  <meta property="og:title" content="Albedo · Eclipse-Inspired Color System" />
+  <meta property="og:description" content="Four eclipse-inspired color schemes built on a shared 26-token palette calibrated in OKLCH." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://albedo.nullsequitur.com/" />
+  <meta property="og:image" content="https://albedo.nullsequitur.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Albedo four-flavor eclipse-inspired color system: Umbra, Penumbra, Antumbra, Corona" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://albedo.nullsequitur.com/og-image.png" />
+  <script src="./theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dist/albedo.css" />
+  <link rel="stylesheet" href="./shared.css" />
+  <style>
+    section[id] { scroll-margin-top: 5.25rem; }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.1rem;
+    }
+
+    /* Hero / Intro */
+    .intro {
+      display: flex;
+      flex-direction: column;
+      gap: 1.55rem;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+    }
+    .hero-def {
+      position: relative;
+      max-width: 54ch;
+      padding: 0.12rem 0 0.12rem 1.05rem;
+      font-size: 0.87rem;
+      line-height: 1.56;
+      color: var(--albedo-subtext0);
+    }
+    .hero-def::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.15rem;
+      bottom: 0.15rem;
+      width: 3px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--albedo-amethyst) 0%, var(--albedo-indigo) 50%, var(--albedo-gold) 100%);
+    }
+    .hero-def .def-head {
+      display: flex;
+      align-items: center;
+      gap: 0.42rem;
+      margin-bottom: 0.18rem;
+    }
+    .hero-def .def-word {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--albedo-text);
+      font-size: 1rem;
+    }
+    .hero-def .def-pos {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--albedo-amethyst);
+      background: color-mix(in srgb, var(--albedo-amethyst) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--albedo-amethyst) 28%, transparent);
+      padding: 0.04rem 0.44rem;
+      border-radius: 999px;
+      line-height: 1.35;
+    }
+    .hero-def .def-num {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      font-weight: 600;
+      padding: 0.03em 0.38em;
+      border-radius: 5px;
+      border: 1px solid;
+    }
+    .hero-def .def-zero {
+      color: var(--albedo-indigo);
+      background: color-mix(in srgb, var(--albedo-indigo) 12%, var(--albedo-base));
+      border-color: color-mix(in srgb, var(--albedo-indigo) 32%, transparent);
+    }
+    .hero-def .def-one {
+      color: var(--albedo-amber);
+      background: color-mix(in srgb, var(--albedo-gold) 14%, var(--albedo-base));
+      border-color: color-mix(in srgb, var(--albedo-gold) 36%, transparent);
+    }
+    .hero-def .def-abs { color: var(--albedo-indigo); }
+    .hero-def .def-ref { color: var(--albedo-gold); }
+
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+    .intro-copy {
+      max-width: 64ch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    h1.hero-wm {
+      font-size: clamp(2.6rem, 4.8vw, 3.45rem);
+      line-height: 1;
+    }
+    .intro-copy p { color: var(--albedo-subtext1); font-size: 0.97rem; }
+    .intro-copy p.secondary { color: var(--albedo-subtext0); font-size: 0.9rem; }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.52rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--albedo-surface2);
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--albedo-amethyst);
+      color: var(--albedo-accent-fg);
+      border-color: var(--albedo-amethyst);
+    }
+    .btn-secondary {
+      background: var(--albedo-base);
+      color: var(--albedo-text);
+    }
+    .btn-secondary:hover { border-color: var(--albedo-amethyst); }
+
+    /* Equal-Height 4-Flavor Cards */
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      align-items: stretch;
+    }
+    .flavor-card {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      cursor: pointer;
+      border: 1px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+      height: 100%;
+      transition: box-shadow 140ms ease, border-color 140ms ease;
+    }
+    .flavor-card:hover {
+      box-shadow: 0 0 0 1px var(--albedo-amethyst), var(--albedo-shadow);
+    }
+    .flavor-card.active {
+      box-shadow: 0 0 0 2px var(--albedo-amethyst), var(--albedo-shadow);
+    }
+
+    .flavor-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      width: 100%;
+    }
+    .flavor-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+    }
+    .flavor-eclipse {
+      font-size: 0.77rem;
+      line-height: 1.46;
+    }
+    .flavor-palette {
+      font-size: 0.75rem;
+      line-height: 1.44;
+      padding-top: 0.45rem;
+      border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    }
+    .flavor-foot {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      width: 100%;
+    }
+    .flavor-lighting {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+    }
+    .syn-strip {
+      display: flex;
+      height: 7px;
+      width: 100%;
+      border-radius: 3.5px;
+      overflow: hidden;
+    }
+    .syn-strip span { flex: 1; }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--albedo-surface2);
+    }
+    .sec-note { font-size: 0.84rem; color: var(--albedo-subtext0); }
+
+    /* Preview Grid: Code + Terminal */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 1.1rem;
+      align-items: stretch;
+    }
+
+    .window {
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: var(--radius);
+      box-shadow: var(--albedo-shadow);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.66;
+      display: flex;
+      flex-direction: column;
+    }
+    .window-head {
+      background: var(--albedo-bg0);
+      color: var(--albedo-subtext0);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.72rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--albedo-surface2);
+      flex-wrap: wrap;
+    }
+    .lang-tabs { display: flex; gap: 0.2rem; flex-wrap: wrap; }
+    .lang-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--albedo-subtext0);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.2rem 0.52rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .lang-tab:hover { color: var(--albedo-text); background: var(--albedo-surface0); }
+    .lang-tab.active {
+      background: var(--albedo-surface1);
+      color: var(--albedo-text);
+      border-color: var(--albedo-amethyst);
+      font-weight: 600;
+    }
+
+    .window-body {
+      background: var(--albedo-base);
+      padding: 1rem 1.15rem;
+      overflow-x: auto;
+      white-space: pre;
+      flex: 1;
+    }
+
+    .ln {
+      color: var(--albedo-overlay1);
+      user-select: none;
+      display: inline-block;
+      width: 2.2ch;
+      text-align: right;
+      margin-right: 1rem;
+    }
+    .ln-active { color: var(--albedo-indigo); font-weight: 600; }
+    .line-hl {
+      display: block;
+      background: var(--albedo-surface0);
+      margin: 0 -1.15rem;
+      padding: 0 1.15rem;
+    }
+
+    .window-foot {
+      background: var(--albedo-bg0);
+      border-top: 1px solid var(--albedo-surface2);
+      padding: 0.38rem 0.9rem;
+      font-size: 0.7rem;
+      color: var(--albedo-subtext0);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .ansi-wrap {
+      background: var(--albedo-bg0);
+      border-top: 1px solid var(--albedo-surface2);
+      padding: 0.65rem 0.9rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .ansi-label {
+      font-size: 0.68rem;
+      color: var(--albedo-subtext0);
+      display: flex;
+      justify-content: space-between;
+    }
+    .ansi-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+    }
+    .ansi-chip {
+      appearance: none;
+      height: 24px;
+      border-radius: 4px;
+      border: 1px solid color-mix(in srgb, var(--albedo-text) 18%, transparent);
+      cursor: pointer;
+    }
+
+    /* Palette Section Controls */
+    .palette-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .ctrl-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--albedo-surface2);
+    }
+    .mode-btn {
+      appearance: none;
+      background: var(--albedo-base);
+      color: var(--albedo-subtext1);
+      border: 1px solid var(--albedo-surface2);
+      padding: 0.28rem 0.68rem;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .mode-btn:hover { border-color: var(--albedo-amethyst); color: var(--albedo-text); }
+    .mode-btn.active {
+      background: var(--albedo-surface1);
+      color: var(--albedo-text);
+      border-color: var(--albedo-amethyst);
+      font-weight: 600;
+    }
+
+    .group-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--albedo-subtext0);
+      margin-bottom: 0.65rem;
+    }
+
+    /* Unified 12-Stop Neutral Luminance Ramp */
+    .neutral-shell {
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--albedo-shadow);
+    }
+    .neutral-ramp {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      border-bottom: 1px solid var(--albedo-surface2);
+    }
+    .neutral-cell {
+      appearance: none;
+      background: var(--albedo-bg0);
+      border: none;
+      border-right: 1px solid var(--albedo-surface1);
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+    }
+    .neutral-cell:last-child { border-right: none; }
+    .neutral-fill {
+      display: block;
+      width: 100%;
+      height: 52px;
+      border-bottom: 1px solid color-mix(in srgb, var(--albedo-text) 14%, transparent);
+    }
+    .neutral-lbl {
+      display: block;
+      width: 100%;
+      padding: 0.34rem 0.16rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--albedo-subtext0);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .neutral-cell:hover .neutral-lbl { color: var(--albedo-text); background: var(--albedo-surface0); }
+    .neutral-cell:hover .neutral-fill {
+      box-shadow: inset 0 0 0 2px var(--albedo-amethyst);
+    }
+    .neutral-cell:focus-visible {
+      outline: 2px solid var(--albedo-amethyst);
+      outline-offset: -2px;
+      z-index: 3;
+    }
+    .neutral-cell.selected { z-index: 2; }
+    .neutral-cell.selected .neutral-fill {
+      box-shadow: inset 0 0 0 2px var(--albedo-base), inset 0 0 0 4px var(--albedo-text);
+    }
+    .neutral-cell.selected .neutral-lbl {
+      color: var(--albedo-text);
+      background: var(--albedo-surface1);
+      font-weight: 600;
+    }
+
+    .neutral-detail {
+      padding: 0.65rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .neutral-detail-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .neutral-chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--albedo-surface2);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Compact 14-Accent Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 0.6rem;
+    }
+    .swatch {
+      appearance: none;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 130ms ease, transform 120ms ease;
+    }
+    .swatch:hover { border-color: var(--albedo-amethyst); transform: translateY(-1px); }
+    .swatch-bar {
+      height: 26px;
+      width: 100%;
+      border-bottom: 1px solid color-mix(in srgb, var(--albedo-text) 14%, transparent);
+    }
+    .swatch-info {
+      padding: 0.45rem 0.6rem 0.52rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      width: 100%;
+    }
+    .swatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .swatch-val {
+      color: var(--albedo-subtext0);
+      font-size: 0.7rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .swatch-role {
+      font-size: 0.72rem;
+      color: var(--albedo-subtext0);
+      line-height: 1.35;
+    }
+    .swatch-metrics {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--albedo-subtext0);
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px solid var(--albedo-surface1);
+    }
+
+    /* Categorized Install Section */
+    .install-shell {
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: var(--radius);
+      box-shadow: var(--albedo-shadow);
+      overflow: hidden;
+    }
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--albedo-bg0);
+      border-bottom: 1px solid var(--albedo-surface2);
+    }
+    .cat-bar .seg {
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .port-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.48rem 0.75rem;
+      background: var(--albedo-bg1);
+      border-bottom: 1px solid var(--albedo-surface2);
+    }
+    .port-tab {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--albedo-subtext0);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.28rem 0.66rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .port-tab:hover { color: var(--albedo-text); background: var(--albedo-surface0); }
+    .port-tab.active {
+      background: var(--albedo-surface1);
+      color: var(--albedo-text);
+      border-color: var(--albedo-amethyst);
+      font-weight: 600;
+    }
+    .port-pane {
+      padding: 1.1rem 1.2rem;
+      background: var(--albedo-base);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .port-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--albedo-subtext0);
+    }
+    .step-block { display: flex; flex-direction: column; gap: 0.35rem; }
+    .step-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--albedo-subtext0); }
+    .snippet-wrap {
+      position: relative;
+      background: var(--albedo-surface0);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 8px;
+      padding: 0.85rem 4.2rem 0.85rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .step-note {
+      background: var(--albedo-surface0);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 8px;
+      padding: 0.72rem 0.95rem;
+      font-size: 0.84rem;
+      color: var(--albedo-subtext1);
+      line-height: 1.55;
+    }
+    .step-note code { background: var(--albedo-base); }
+    .copy-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      appearance: none;
+      background: var(--albedo-bg1);
+      color: var(--albedo-subtext1);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 5px;
+      padding: 0.22rem 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--albedo-amethyst); color: var(--albedo-text); }
+    .install-foot {
+      padding: 0.7rem 1.2rem;
+      background: var(--albedo-bg0);
+      border-top: 1px solid var(--albedo-surface2);
+      font-size: 0.82rem;
+      color: var(--albedo-subtext0);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      background: var(--albedo-surface1);
+      color: var(--albedo-text);
+      border: 1px solid var(--albedo-amethyst);
+      padding: 0.46rem 0.88rem;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    [data-theme="albedo-antumbra"] .btn-secondary,
+    [data-theme="albedo-corona"] .btn-secondary,
+    [data-theme="albedo-antumbra"] .mode-btn,
+    [data-theme="albedo-corona"] .mode-btn,
+    [data-theme="albedo-antumbra"] .swatch,
+    [data-theme="albedo-corona"] .swatch {
+      background: var(--albedo-surface0);
+    }
+    [data-theme="albedo-antumbra"] .mode-btn.active,
+    [data-theme="albedo-corona"] .mode-btn.active {
+      background: var(--albedo-surface1);
+    }
+
+    @media (max-width: 960px) {
+      .flavor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .preview-grid { grid-template-columns: 1fr; }
+      .neutral-ramp { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .neutral-cell { border-bottom: 1px solid var(--albedo-surface2); }
+      .neutral-cell:nth-child(6) { border-right: none; }
+      .neutral-cell:nth-child(n+7) { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      .flavor-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero-def .def-br { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#overview" aria-label="Albedo home" data-albedo-wordmark="nav"></a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a data-sec="overview" aria-current="location" href="#overview">Overview</a>
+          <a data-sec="preview" class="nav-hide-sm" href="#preview">Preview</a>
+          <a data-sec="palette" class="nav-hide-sm" href="#palette">Palette</a>
+          <a data-sec="install" class="nav-hide-sm" href="#install">Install</a>
+          <a href="./compare.html">Compare</a>
+          <a href="https://github.com/nullsequitur/albedo" aria-label="GitHub repository">
+            <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="nav-gh-label">GitHub</span>
+          </a>
+        </nav>
+
+        <div class="theme-dropdown" id="dd">
+          <button class="theme-trigger" id="dd-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-menu" aria-label="Theme" title="Click to cycle theme, hover to select">
+            <span class="dot" id="dd-dot" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu" id="dd-menu" role="menu" aria-labelledby="dd-btn"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="intro" id="overview">
+      <div class="hero-top">
+        <h1 class="hero-wm" aria-label="Albedo" data-albedo-wordmark="hero"></h1>
+
+        <div class="hero-def">
+          <div class="def-head"><span class="def-word">albedo</span><span class="def-pos">noun</span></div>
+          <div>The fraction of incoming light a surface reflects,<br class="def-br" /> from <span class="def-num def-zero">0</span> <span class="def-abs">(total absorption)</span> to <span class="def-num def-one">1</span> <span class="def-ref">(total reflection)</span>.</div>
+        </div>
+      </div>
+
+      <div class="hero-row">
+        <div class="intro-copy">
+          <p>
+            Four color schemes modeled on the light and shadow regions of a solar eclipse. Two dark slate themes (<strong>Umbra</strong>, <strong>Penumbra</strong>) and two warm paper light themes (<strong>Antumbra</strong>, <strong>Corona</strong>), built on a shared 26-token palette.
+          </p>
+          <p class="secondary">
+            Every color is calibrated in OKLCH for distinct syntax separation, readable comments, and consistent hues across all four themes.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Install</a>
+          <a class="btn btn-secondary" href="./compare.html">Compare Themes</a>
+        </div>
+      </div>
+
+      <div class="flavor-grid" id="flavors"></div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-head">
+        <h2>Preview</h2>
+        <span class="sec-note" id="active-flavor-name">Umbra</span>
+      </div>
+
+      <div class="preview-grid">
+        <div class="window">
+          <div class="window-head">
+            <div class="lang-tabs" id="lang-tabs" role="group" aria-label="Code preview language"></div>
+            <span id="lang-label">Python</span>
+          </div>
+          <div class="window-body" id="code-body"></div>
+          <div class="window-foot">
+            <span><span aria-hidden="true" style="color:var(--albedo-sage);">●</span> <span style="color:var(--albedo-sage);">0 errors</span> · <span style="color:var(--albedo-amber);">1 warning</span></span>
+            <span id="code-flavor-status">albedo-umbra · dark</span>
+          </div>
+        </div>
+
+        <div class="window">
+          <div class="window-head">
+            <span>Shell</span>
+            <span>ANSI 16-color</span>
+          </div>
+          <div class="window-body" id="shell-body"></div>
+          <div class="ansi-wrap">
+            <div class="ansi-label"><span>ANSI 0 to 7 (normal) · 8 to 15 (bright)</span><span>Click to copy</span></div>
+            <div class="ansi-grid" id="ansi-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette">
+      <div class="sec-head">
+        <h2>Palette</h2>
+        <div class="palette-controls">
+          <span style="color:var(--albedo-subtext0);">Copy:</span>
+          <div class="seg" role="group" aria-label="Copy format">
+            <button class="seg-btn active" type="button" id="copy-hex-btn" aria-pressed="true">Hex</button>
+            <button class="seg-btn" type="button" id="copy-var-btn" aria-pressed="false">CSS Var</button>
+          </div>
+          <span class="ctrl-sep" aria-hidden="true"></span>
+          <button class="mode-btn" type="button" id="audit-toggle-btn" aria-pressed="false">Show metrics</button>
+        </div>
+      </div>
+
+      <div class="group-title">Neutrals (12). Click any stop to inspect and copy.</div>
+      <div class="neutral-shell">
+        <div class="neutral-ramp" id="neutral-ramp"></div>
+        <div class="neutral-detail" id="neutral-detail"></div>
+      </div>
+
+      <div class="group-title" style="margin-top:1.5rem;">Accents (14). Consistent OKLCH hues across all four themes.</div>
+      <div class="swatch-grid" id="accents-grid"></div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head">
+        <h2>Install</h2>
+        <span class="sec-note">Pre-compiled from <code>palette/albedo.json</code></span>
+      </div>
+
+      <div class="install-shell">
+        <div class="cat-bar">
+          <div class="seg" id="cat-tabs" role="group" aria-label="Port categories"></div>
+          <span class="sec-note" style="font-family:var(--font-mono); font-size:0.72rem;" id="cat-count"></span>
+        </div>
+        <div class="port-tabs" id="port-tabs" role="group" aria-label="Installation targets"></div>
+        <div class="port-pane" id="port-pane"></div>
+        <div class="install-foot">
+          More ports are planned. Missing your editor, terminal, or browser? <a href="https://github.com/nullsequitur/albedo/pulls">PRs are welcome</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>MIT License · Created by <a href="https://nullsequitur.com">nullsequitur</a></span>
+      <span>
+        <a href="https://github.com/nullsequitur/albedo">GitHub</a> ·
+        <a href="https://github.com/nullsequitur/albedo/releases/latest">Releases</a>
+      </span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./shared.js"></script>
+  <script src="./snippets.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var Shared = window.AlbedoShared;
+      var Snippets = window.AlbedoSnippets;
+      Shared.injectWordmarks();
+
+      var FOREGROUND_NEUTRALS = { overlay2: true, subtext0: true, subtext1: true, text: true };
+      var RELEASE_DL = 'https://github.com/nullsequitur/albedo/releases/latest/download';
+
+      var PORT_CATEGORIES = [
+        {
+          id: 'terminals',
+          label: 'Terminals',
+          ports: [
+            {
+              id: 'ghostty',
+              label: 'Ghostty',
+              desc: 'Native Ghostty theme files with full 16-color ANSI palettes and selection styling.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/ghostty',
+              linkText: 'dist/ghostty/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/ghostty/themes && cp "$tmp"/ghostty/albedo-* ~/.config/ghostty/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Enable in ~/.config/ghostty/config',
+                  code: 'theme = dark:albedo-umbra,light:albedo-antumbra'
+                }
+              ]
+            },
+            {
+              id: 'wezterm',
+              label: 'WezTerm',
+              desc: 'TOML color schemes for all four flavors ready for ~/.config/wezterm/colors/.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/wezterm',
+              linkText: 'dist/wezterm/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/wezterm/colors && cp "$tmp"/wezterm/albedo-*.toml ~/.config/wezterm/colors/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Enable in ~/.config/wezterm/wezterm.lua',
+                  code: 'config.color_scheme = "Albedo Umbra" -- Albedo Penumbra | Albedo Antumbra | Albedo Corona'
+                }
+              ]
+            },
+            {
+              id: 'alacritty',
+              label: 'Alacritty',
+              desc: 'TOML color themes for Alacritty 0.14 or newer.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/alacritty',
+              linkText: 'dist/alacritty/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/alacritty/themes && cp "$tmp"/alacritty/albedo-*.toml ~/.config/alacritty/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Import in ~/.config/alacritty/alacritty.toml',
+                  code: '[general]\nimport = ["~/.config/alacritty/themes/albedo-umbra.toml"]'
+                }
+              ]
+            },
+            {
+              id: 'kitty',
+              label: 'Kitty',
+              desc: 'Kitty conf themes covering foreground, cursor, selection, tabs, borders, and ANSI 0 to 15.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/kitty',
+              linkText: 'dist/kitty/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/kitty/themes && cp "$tmp"/kitty/albedo-*.conf ~/.config/kitty/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Include in ~/.config/kitty/kitty.conf',
+                  code: 'include themes/albedo-umbra.conf'
+                }
+              ]
+            },
+            {
+              id: 'tmux',
+              label: 'tmux',
+              desc: 'True-color tmux status bar, window tab, pane border, message, and copy-mode themes.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/tmux',
+              linkText: 'dist/tmux/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/tmux/themes && cp "$tmp"/tmux/albedo-*.conf ~/.config/tmux/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Source in ~/.tmux.conf',
+                  code: 'source-file ~/.config/tmux/themes/albedo-umbra.conf'
+                }
+              ]
+            },
+            {
+              id: 'windows-terminal',
+              label: 'Windows Terminal',
+              desc: 'Single JSON bundle with all four Albedo color schemes for Windows Terminal.',
+              link: 'https://github.com/nullsequitur/albedo/blob/main/dist/windows-terminal/albedo.json',
+              linkText: 'dist/windows-terminal/albedo.json',
+              steps: [
+                {
+                  label: '1. Download and extract schemes bundle (PowerShell)',
+                  code: '$tmp = Join-Path $env:TEMP "albedo-ports"\nNew-Item -ItemType Directory -Force -Path $tmp | Out-Null\ncurl.exe -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar.exe -xz -C $tmp windows-terminal/albedo.json\nGet-Content (Join-Path $tmp "windows-terminal/albedo.json")'
+                },
+                {
+                  label: '2. Paste schemes into settings.json and select under profiles.defaults',
+                  code: '"colorScheme": {\n  "dark": "Albedo Umbra",\n  "light": "Albedo Antumbra"\n}'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'editors',
+          label: 'Editors',
+          ports: [
+            {
+              id: 'nvim',
+              label: 'Neovim',
+              desc: 'Full Neovim colorscheme with Treesitter, LSP semantic tokens, diagnostics, GitSigns, Telescope, and terminal ANSI colors.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/nvim',
+              linkText: 'dist/nvim/',
+              steps: [
+                {
+                  label: 'lazy.nvim plugin spec',
+                  code: '{\n  "nullsequitur/albedo",\n  name = "albedo",\n  lazy = false,\n  priority = 1000,\n  config = function(plugin)\n    vim.opt.rtp:append(plugin.dir .. "/dist/nvim")\n    require("albedo").setup({ transparent = false, italics = true })\n    vim.cmd.colorscheme("albedo-umbra") -- albedo-penumbra | albedo-antumbra | albedo-corona\n  end,\n}'
+                }
+              ]
+            },
+            {
+              id: 'vscode',
+              label: 'VS Code',
+              desc: 'Complete VS Code extension bundle with all four flavors, semantic tokens, UI chrome, and integrated terminal colors.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/vscode',
+              linkText: 'dist/vscode/',
+              steps: [
+                {
+                  label: '1. Download and install extension folder',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0\ncp -r "$tmp"/vscode/. ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Activate in VS Code',
+                  note: 'Reload VS Code and choose <code>Albedo Umbra</code>, <code>Albedo Penumbra</code>, <code>Albedo Antumbra</code>, or <code>Albedo Corona</code> under Preferences, Theme, Color Theme. For VSCodium, install into <code>~/.vscode-oss/extensions</code>.'
+                }
+              ]
+            },
+            {
+              id: 'zed',
+              label: 'Zed',
+              desc: 'Official Zed v0.2.0 theme family JSON containing all four flavors with UI, syntax, and terminal ANSI tokens.',
+              link: 'https://github.com/nullsequitur/albedo/blob/main/dist/zed/albedo.json',
+              linkText: 'dist/zed/albedo.json',
+              steps: [
+                {
+                  label: '1. Download and copy theme family',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/zed/themes && cp "$tmp"/zed/albedo.json ~/.config/zed/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Configure in ~/.config/zed/settings.json',
+                  code: '{\n  "theme": {\n    "mode": "system",\n    "dark": "Albedo Umbra",\n    "light": "Albedo Antumbra"\n  }\n}'
+                }
+              ]
+            },
+            {
+              id: 'helix',
+              label: 'Helix',
+              desc: 'Helix TOML themes with named palettes, semantic syntax scopes, diagnostics, and diff gutters.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/helix',
+              linkText: 'dist/helix/',
+              steps: [
+                {
+                  label: '1. Download and copy themes',
+                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/helix/themes && cp "$tmp"/helix/albedo_*.toml ~/.config/helix/themes/\nrm -rf "$tmp"'
+                },
+                {
+                  label: '2. Enable in ~/.config/helix/config.toml',
+                  code: 'theme = "albedo_umbra" # albedo_penumbra | albedo_antumbra | albedo_corona'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'browsers',
+          label: 'Browsers',
+          ports: [
+            {
+              id: 'chrome',
+              label: 'Chrome / Chromium',
+              desc: 'Manifest V3 themes for Chrome, Brave, Edge, Vivaldi, and Chromium with frame, toolbar, tab, new tab page, and omnibox colors.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/chrome',
+              linkText: 'dist/chrome/',
+              steps: [
+                {
+                  label: '1. Download and unpack theme folders',
+                  code: 'mkdir -p ~/.local/share/albedo-themes\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C ~/.local/share/albedo-themes chrome'
+                },
+                {
+                  label: '2. Load unpacked in chrome://extensions',
+                  note: 'Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select <code>~/.local/share/albedo-themes/chrome/albedo-umbra</code> (or <code>albedo-penumbra</code>, <code>albedo-antumbra</code>, <code>albedo-corona</code>). Persists across restarts with no Web Store needed.'
+                }
+              ]
+            },
+            {
+              id: 'firefox',
+              label: 'Firefox',
+              desc: 'WebExtensions static themes for Firefox covering frame, toolbar, tabs, address bar, popups, and sidebar.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/firefox',
+              linkText: 'dist/firefox/',
+              steps: [
+                {
+                  label: '1. Download and unpack theme folders',
+                  code: 'mkdir -p ~/.local/share/albedo-themes\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C ~/.local/share/albedo-themes firefox'
+                },
+                {
+                  label: '2. Load in Firefox',
+                  note: 'For quick testing, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong>, and select <code>~/.local/share/albedo-themes/firefox/albedo-umbra/manifest.json</code>. Standard release Firefox only keeps unsigned themes until restart; permanent installation requires signing via AMO (or Firefox Developer Edition / Nightly with <code>xpinstall.signatures.required</code> set to <code>false</code>).'
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'web',
+          label: 'Web and Notes',
+          ports: [
+            {
+              id: 'css',
+              label: 'Web / CSS',
+              desc: 'Strictly --albedo-* namespaced custom properties for all four flavors plus machine-readable manifest.json.',
+              link: 'https://github.com/nullsequitur/albedo/blob/main/dist/albedo.css',
+              linkText: 'dist/albedo.css',
+              steps: [
+                {
+                  label: '1. Download stylesheet and manifest',
+                  code: 'mkdir -p css\ncurl -fsSL ' + RELEASE_DL + '/albedo.css -o css/albedo.css\ncurl -fsSL ' + RELEASE_DL + '/manifest.json -o css/albedo-manifest.json'
+                },
+                {
+                  label: '2. Link stylesheet and choose a flavor on <html>',
+                  code: '<html lang="en" data-theme="albedo-umbra">\n  <head>\n    <link rel="stylesheet" href="./css/albedo.css" />\n  </head>\n</html>'
+                }
+              ]
+            },
+            {
+              id: 'shiki',
+              label: 'Shiki',
+              desc: 'TextMate JSON themes compatible with Shiki v3 dual-theme rendering.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/shiki',
+              linkText: 'dist/shiki/',
+              steps: [
+                {
+                  label: '1. Download theme JSON files',
+                  code: 'mkdir -p themes\ncurl -fsSL ' + RELEASE_DL + '/albedo-umbra.json -o themes/albedo-umbra.json\ncurl -fsSL ' + RELEASE_DL + '/albedo-antumbra.json -o themes/albedo-antumbra.json'
+                },
+                {
+                  label: '2. Register with createHighlighter',
+                  code: 'import { createHighlighter } from "shiki";\nimport umbra from "./themes/albedo-umbra.json";\nimport antumbra from "./themes/albedo-antumbra.json";\n\nconst highlighter = await createHighlighter({\n  themes: [umbra, antumbra],\n  langs: ["python", "typescript", "rust"]\n});'
+                }
+              ]
+            },
+            {
+              id: 'obsidian',
+              label: 'Obsidian',
+              desc: 'CSS snippets for all four dark and light flavor pairs.',
+              link: 'https://github.com/nullsequitur/albedo/tree/main/dist/obsidian',
+              linkText: 'dist/obsidian/',
+              steps: [
+                {
+                  label: '1. Download into your vault snippets folder',
+                  code: 'mkdir -p "<vault>/.obsidian/snippets"\ncurl -fsSL ' + RELEASE_DL + '/albedo-obsidian.css -o "<vault>/.obsidian/snippets/albedo.css"'
+                },
+                {
+                  label: '2. Enable snippet in Obsidian',
+                  note: 'Enable <code>albedo</code> under Settings, Appearance, CSS snippets. Alternate dark and light pairs are available as <code>albedo-obsidian-penumbra.css</code>, <code>albedo-obsidian-corona.css</code>, and <code>albedo-obsidian-penumbra-corona.css</code>.'
+                }
+              ]
+            }
+          ]
+        }
+      ];
+
+      var flavors = [];
+      var roles = { neutrals: {}, accents: {} };
+      var activeIdx = 0;
+      var activeLang = 'py';
+      var activeCat = 'terminals';
+      var activePort = 'ghostty';
+      var copyMode = 'hex';
+      var showAudit = false;
+      var selectedNeutral = 'base';
+
+      var dropdown = Shared.initThemeDropdown({
+        getFlavors: function () { return flavors; },
+        getActiveIdx: function () { return activeIdx; },
+        onSelect: function (idx) {
+          activeIdx = idx;
+          renderFlavorState();
+        }
+      });
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(window._albedoToastTimer);
+        clearTimeout(window._albedoToastClear);
+        window._albedoToastTimer = setTimeout(function () {
+          t.classList.remove('show');
+          window._albedoToastClear = setTimeout(function () { t.textContent = ''; }, 180);
+        }, 1300);
+      }
+
+      function copyText(text) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          showToast('Clipboard unavailable');
+          return;
+        }
+        navigator.clipboard.writeText(text)
+          .then(function () { showToast('Copied ' + (text.length > 48 ? 'snippet' : text)); })
+          .catch(function () { showToast('Copy blocked by browser'); });
+      }
+
+      function formatAudit(tok, m, isAccent) {
+        if (!m) return '';
+        var oklchStr = 'oklch(' + m.oklch[0].toFixed(2) + ' ' + m.oklch[1].toFixed(3) + ' ' + m.oklch[2] + '°)';
+        if (isAccent || FOREGROUND_NEUTRALS[tok]) {
+          return m.wcag + ':1 · Lc ' + (m.apca > 0 ? '+' : '') + m.apca + ' · ' + oklchStr;
+        }
+        return oklchStr;
+      }
+
+      function renderLangTabs() {
+        document.getElementById('lang-tabs').innerHTML = Snippets.LANGUAGES.map(function (l) {
+          var isSel = l.id === activeLang;
+          return '<button class="lang-tab ' + (isSel ? 'active' : '') + '" aria-pressed="' + isSel + '" type="button" data-lang="' + l.id + '">' + l.label + '</button>';
+        }).join('');
+      }
+
+      function renderCodePreview() {
+        var langObj = Snippets.LANGUAGES.find(function (l) { return l.id === activeLang; }) || Snippets.LANGUAGES[0];
+        document.getElementById('lang-label').textContent = langObj.label;
+        document.getElementById('code-body').innerHTML = Snippets.renderCode(activeLang, null);
+        document.querySelectorAll('#lang-tabs .lang-tab').forEach(function (btn) {
+          var isSel = btn.getAttribute('data-lang') === activeLang;
+          btn.classList.toggle('active', isSel);
+          btn.setAttribute('aria-pressed', String(isSel));
+        });
+      }
+
+      var renderedCat = null;
+
+      function renderNeutrals() {
+        if (!flavors.length) return;
+        var f = flavors[activeIdx];
+        var audit = f.audit || {};
+        var entries = Object.entries(roles.neutrals);
+        if (!entries.length) return;
+
+        var rampEl = document.getElementById('neutral-ramp');
+        if (rampEl.children.length !== entries.length) {
+          rampEl.innerHTML = entries.map(function (pair) {
+            var tok = pair[0];
+            var role = pair[1];
+            var val = f.neutrals[tok] || '';
+            var sel = tok === selectedNeutral;
+            return '<button type="button" class="neutral-cell ' + (sel ? 'selected' : '') + '" aria-pressed="' + sel + '" title="' + tok + ' (' + val + '): ' + role + '" aria-label="' + tok + ' ' + val + '" data-neutral="' + tok + '">' +
+              '<span class="neutral-fill" style="background:' + val + ';"></span>' +
+              '<span class="neutral-lbl">' + tok + '</span>' +
+            '</button>';
+          }).join('');
+        } else {
+          entries.forEach(function (pair, i) {
+            var tok = pair[0];
+            var role = pair[1];
+            var val = f.neutrals[tok] || '';
+            var sel = tok === selectedNeutral;
+            var btn = rampEl.children[i];
+            btn.classList.toggle('selected', sel);
+            btn.setAttribute('aria-pressed', String(sel));
+            btn.title = tok + ' (' + val + '): ' + role;
+            btn.setAttribute('aria-label', tok + ' ' + val);
+            btn.querySelector('.neutral-fill').style.background = val;
+          });
+        }
+
+        var chosen = entries.find(function (p) { return p[0] === selectedNeutral; }) || entries[2] || entries[0];
+        var tok = chosen[0];
+        var role = chosen[1];
+        var val = f.neutrals[tok] || '';
+        var shownVal = copyMode === 'hex' ? val : '--albedo-' + tok;
+        var metrics = showAudit ? formatAudit(tok, audit[tok], false) : '';
+
+        document.getElementById('neutral-detail').innerHTML =
+          '<div class="neutral-detail-left">' +
+            '<span class="neutral-chip" style="background:' + val + ';"></span>' +
+            '<strong>' + tok + '</strong>' +
+            '<span style="color:var(--albedo-subtext0);">' + shownVal + '</span>' +
+            '<span style="color:var(--albedo-subtext1); font-family:var(--font-sans);">' + role + '</span>' +
+          '</div>' +
+          '<span style="color:var(--albedo-subtext0); font-size:0.71rem;">' + (metrics || 'Click any stop to copy') + '</span>';
+      }
+
+      function renderAccents() {
+        if (!flavors.length) return;
+        var f = flavors[activeIdx];
+        var audit = f.audit || {};
+        var entries = Object.entries(roles.accents);
+        if (!entries.length) return;
+
+        document.getElementById('accents-grid').innerHTML = entries.map(function (pair) {
+          var tok = pair[0];
+          var role = pair[1];
+          var val = f.accents[tok] || '';
+          var varName = '--albedo-' + tok;
+          var toCopy = copyMode === 'hex' ? val : 'var(' + varName + ')';
+          var shownVal = copyMode === 'hex' ? val : varName;
+          var metrics = showAudit ? formatAudit(tok, audit[tok], true) : '';
+          return '<button type="button" class="swatch" data-copy="' + toCopy + '" title="Copy ' + toCopy + '">' +
+            '<span class="swatch-bar" style="background:' + val + ';"></span>' +
+            '<span class="swatch-info">' +
+              '<span class="swatch-row"><strong>' + tok + '</strong><span class="swatch-val">' + shownVal + '</span></span>' +
+              '<span class="swatch-role">' + role + '</span>' +
+              (metrics ? '<span class="swatch-metrics">' + metrics + '</span>' : '') +
+            '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderAnsiBar() {
+        if (!flavors.length) return;
+        var ansi = flavors[activeIdx].ansi || [];
+        document.getElementById('ansi-bar').innerHTML = ansi.map(function (hex, i) {
+          return '<button type="button" class="ansi-chip" style="background:' + hex + ';" title="ANSI ' + i + ': ' + hex + '" aria-label="Copy ANSI ' + i + ' ' + hex + '" data-copy="' + hex + '"></button>';
+        }).join('');
+      }
+
+      function renderFlavorCards() {
+        var grid = document.getElementById('flavors');
+        if (grid.children.length === flavors.length) {
+          Array.from(grid.children).forEach(function (card, i) {
+            var isActive = i === activeIdx;
+            card.classList.toggle('active', isActive);
+            card.setAttribute('aria-pressed', String(isActive));
+          });
+          return;
+        }
+        grid.innerHTML = flavors.map(function (fl, i) {
+          var ac = fl.accents;
+          var nt = fl.neutrals;
+          var isActive = i === activeIdx;
+          var copy = fl.copy || { eclipse: fl.summary || '', palette: '', lighting: fl.mode };
+          var strip = [
+            ac.amethyst, ac.violet, ac.indigo, ac.sapphire,
+            ac.teal, ac.sage, ac.gold, ac.amber, ac.crimson
+          ];
+          return '<button type="button" class="flavor-card ' + (isActive ? 'active' : '') + '" aria-pressed="' + isActive + '" style="background:' + fl.swatch.base + '; color:' + fl.swatch.text + '; border-color:' + fl.swatch.border + ';" data-card-idx="' + i + '">' +
+            '<span class="flavor-top">' +
+              '<span class="flavor-name">' +
+                '<span class="dot dot-sm" style="background:' + fl.swatch.base + '; box-shadow:inset 0 0 0 2px ' + fl.swatch.accent + ';" aria-hidden="true"></span>' +
+                '<span>' + fl.label + '</span>' +
+              '</span>' +
+            '</span>' +
+            '<span class="flavor-eclipse" style="color:' + nt.subtext1 + ';">' + copy.eclipse + '</span>' +
+            '<span class="flavor-palette" style="color:' + nt.subtext0 + ';">' + copy.palette + '</span>' +
+            '<span class="flavor-foot">' +
+              '<span class="flavor-lighting" style="color:' + nt.subtext1 + ';">' + copy.lighting + '</span>' +
+              '<span class="syn-strip" aria-hidden="true">' + strip.map(function (c) { return '<span style="background:' + c + ';"></span>'; }).join('') + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderFlavorState() {
+        if (!flavors.length) return;
+        var f = flavors[activeIdx];
+        document.documentElement.setAttribute('data-theme', f.id);
+        try { localStorage.setItem('albedo-flavor', f.id); } catch (e) {}
+
+        dropdown.render();
+        document.getElementById('active-flavor-name').textContent = f.label;
+        document.getElementById('code-flavor-status').textContent = f.id + ' · ' + f.mode;
+        renderFlavorCards();
+        renderNeutrals();
+        renderAccents();
+        renderAnsiBar();
+      }
+
+      function getActiveCategory() {
+        return PORT_CATEGORIES.find(function (c) { return c.id === activeCat; }) || PORT_CATEGORIES[0];
+      }
+
+      function renderInstall(rebuildCategories) {
+        var cat = getActiveCategory();
+        if (!cat.ports.some(function (p) { return p.id === activePort; })) {
+          activePort = cat.ports[0].id;
+        }
+        var totalPorts = PORT_CATEGORIES.reduce(function (sum, c) { return sum + c.ports.length; }, 0);
+        document.getElementById('cat-count').textContent = totalPorts + ' ports';
+
+        if (rebuildCategories) {
+          document.getElementById('cat-tabs').innerHTML = PORT_CATEGORIES.map(function (c) {
+            var active = c.id === cat.id;
+            return '<button type="button" class="seg-btn ' + (active ? 'active' : '') + '" aria-pressed="' + active + '" data-cat="' + c.id + '">' + c.label + '</button>';
+          }).join('');
+        } else {
+          document.querySelectorAll('#cat-tabs .seg-btn').forEach(function (btn) {
+            var active = btn.getAttribute('data-cat') === cat.id;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+        }
+
+        var portTabsEl = document.getElementById('port-tabs');
+        if (renderedCat !== cat.id) {
+          renderedCat = cat.id;
+          portTabsEl.innerHTML = cat.ports.map(function (p) {
+            var active = p.id === activePort;
+            return '<button type="button" class="port-tab ' + (active ? 'active' : '') + '" aria-pressed="' + active + '" data-port="' + p.id + '">' + p.label + '</button>';
+          }).join('');
+        } else {
+          Array.from(portTabsEl.children).forEach(function (btn) {
+            var active = btn.getAttribute('data-port') === activePort;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+        }
+
+        var port = cat.ports.find(function (x) { return x.id === activePort; }) || cat.ports[0];
+        var blocks = port.steps.map(function (s, idx) {
+          if (s.note) {
+            return '<div class="step-block">' +
+              '<div class="step-label">' + s.label + '</div>' +
+              '<div class="step-note">' + s.note + '</div>' +
+            '</div>';
+          }
+          var escaped = s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return '<div class="step-block">' +
+            '<div class="step-label">' + s.label + '</div>' +
+            '<div class="snippet-wrap"><button type="button" class="copy-btn" aria-label="Copy ' + s.label.replace(/"/g, '&quot;') + '" data-step-idx="' + idx + '">Copy</button>' + escaped + '</div>' +
+          '</div>';
+        }).join('');
+
+        document.getElementById('port-pane').innerHTML =
+          '<div class="port-meta">' +
+            '<span>' + port.desc + '</span>' +
+            '<a href="' + port.link + '" style="font-family:var(--font-mono); font-size:0.78rem;">' + port.linkText + '</a>' +
+          '</div>' + blocks;
+      }
+
+      // Event delegation (keeps keyboard focus stable across updates)
+      document.getElementById('flavors').addEventListener('click', function (e) {
+        var card = e.target.closest('[data-card-idx]');
+        if (!card) return;
+        activeIdx = Number(card.getAttribute('data-card-idx'));
+        renderFlavorState();
+      });
+
+      document.getElementById('lang-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-lang]');
+        if (!btn) return;
+        activeLang = btn.getAttribute('data-lang');
+        renderCodePreview();
+      });
+
+      document.getElementById('neutral-ramp').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-neutral]');
+        if (!btn || !flavors.length) return;
+        selectedNeutral = btn.getAttribute('data-neutral');
+        var val = flavors[activeIdx].neutrals[selectedNeutral] || '';
+        copyText(copyMode === 'hex' ? val : 'var(--albedo-' + selectedNeutral + ')');
+        renderNeutrals();
+      });
+
+      document.getElementById('accents-grid').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.getAttribute('data-copy'));
+      });
+
+      document.getElementById('ansi-bar').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy]');
+        if (btn) copyText(btn.getAttribute('data-copy'));
+      });
+
+      document.getElementById('copy-hex-btn').addEventListener('click', function () {
+        copyMode = 'hex';
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+        var varBtn = document.getElementById('copy-var-btn');
+        varBtn.classList.remove('active');
+        varBtn.setAttribute('aria-pressed', 'false');
+        renderNeutrals();
+        renderAccents();
+      });
+
+      document.getElementById('copy-var-btn').addEventListener('click', function () {
+        copyMode = 'var';
+        this.classList.add('active');
+        this.setAttribute('aria-pressed', 'true');
+        var hexBtn = document.getElementById('copy-hex-btn');
+        hexBtn.classList.remove('active');
+        hexBtn.setAttribute('aria-pressed', 'false');
+        renderNeutrals();
+        renderAccents();
+      });
+
+      document.getElementById('audit-toggle-btn').addEventListener('click', function () {
+        showAudit = !showAudit;
+        this.classList.toggle('active', showAudit);
+        this.setAttribute('aria-pressed', String(showAudit));
+        renderNeutrals();
+        renderAccents();
+      });
+
+      document.getElementById('cat-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat');
+        renderInstall(false);
+      });
+
+      document.getElementById('port-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-port]');
+        if (!btn) return;
+        activePort = btn.getAttribute('data-port');
+        renderInstall(false);
+      });
+
+      document.getElementById('port-pane').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-step-idx]');
+        if (!btn) return;
+        var cat = getActiveCategory();
+        var port = cat.ports.find(function (x) { return x.id === activePort; });
+        var step = port && port.steps[Number(btn.getAttribute('data-step-idx'))];
+        if (step && step.code) copyText(step.code);
+      });
+
+      // Scroll-spy for topbar active section indicator
+      var navSecLinks = Array.from(document.querySelectorAll('.nav-links a[data-sec]'));
+      var trackedSections = ['overview', 'preview', 'palette', 'install']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function updateActiveSection() {
+        if (!trackedSections.length) return;
+        var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        var currentId = trackedSections[0].id;
+        if (atBottom) {
+          currentId = trackedSections[trackedSections.length - 1].id;
+        } else {
+          for (var i = 0; i < trackedSections.length; i++) {
+            if (trackedSections[i].getBoundingClientRect().top <= 130) {
+              currentId = trackedSections[i].id;
+            }
+          }
+        }
+        navSecLinks.forEach(function (a) {
+          if (a.getAttribute('data-sec') === currentId) {
+            a.setAttribute('aria-current', 'location');
+          } else {
+            a.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      var spyScheduled = false;
+      window.addEventListener('scroll', function () {
+        if (!spyScheduled) {
+          spyScheduled = true;
+          requestAnimationFrame(function () {
+            spyScheduled = false;
+            updateActiveSection();
+          });
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateActiveSection, { passive: true });
+
+      // Initial static rendering
+      renderLangTabs();
+      renderCodePreview();
+      document.getElementById('shell-body').innerHTML = Snippets.renderShell(null);
+      renderInstall(true);
+      updateActiveSection();
+
+      // Dynamic palette load from single source of truth
+      Shared.loadManifest()
+        .then(function (m) {
+          if (m && m.flavors && m.flavors.length) {
+            flavors = m.flavors;
+            if (m.roles) roles = m.roles;
+            var currentTheme = document.documentElement.getAttribute('data-theme');
+            activeIdx = Math.max(0, flavors.findIndex(function (f) { return f.id === currentTheme; }));
+            renderFlavorState();
+          }
+        })
+        .catch(function () {
+          document.getElementById('flavors').innerHTML =
+            '<p style="grid-column:1/-1; color:var(--albedo-subtext0); font-family:var(--font-mono); font-size:0.82rem;">Unable to load <code>./dist/manifest.json</code>. Serve this site with <code>dist/</code> alongside <code>docs/</code>.</p>';
+        });
+    })();
+  </script>
+</body>
+</html>

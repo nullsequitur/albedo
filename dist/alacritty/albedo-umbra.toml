@@ -1,0 +1,32 @@
+# nullsequitur/albedo — Umbra (dark)
+[colors.primary]
+background = "#171723"
+foreground = "#EBEBF5"
+
+[colors.cursor]
+text = "#171723"
+cursor = "#C683C7"
+
+[colors.selection]
+text = "#EBEBF5"
+background = "#37304D"
+
+[colors.normal]
+black = "#272739"
+red = "#DE7A81"
+green = "#83C385"
+yellow = "#E5BC6C"
+blue = "#61B5EB"
+magenta = "#A98AE1"
+cyan = "#5EC9B7"
+white = "#BBBDD5"
+
+[colors.bright]
+black = "#8284A6"
+red = "#DF5C6B"
+green = "#61B966"
+yellow = "#E0A92C"
+blue = "#1DA7EE"
+magenta = "#9F72E5"
+cyan = "#20BDA8"
+white = "#EBEBF5"

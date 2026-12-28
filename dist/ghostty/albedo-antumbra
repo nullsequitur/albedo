@@ -1,0 +1,24 @@
+# nullsequitur/albedo — Antumbra (light)
+background = #FBF8EF
+foreground = #1B1C2B
+cursor-color = #8D3E90
+cursor-text = #FBF8EF
+selection-background = #E1D8E0
+selection-foreground = #1B1C2B
+
+palette = 0=#1B1C2B
+palette = 1=#A23343
+palette = 2=#1C6A24
+palette = 3=#886513
+palette = 4=#166E9D
+palette = 5=#59318F
+palette = 6=#147669
+palette = 7=#585B71
+palette = 8=#696B7E
+palette = 9=#8B1C31
+palette = 10=#0E5519
+palette = 11=#705310
+palette = 12=#115A81
+palette = 13=#471A7B
+palette = 14=#116055
+palette = 15=#32354C

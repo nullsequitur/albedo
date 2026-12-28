@@ -1,0 +1,24 @@
+# nullsequitur/albedo — Umbra (dark)
+background = #171723
+foreground = #EBEBF5
+cursor-color = #C683C7
+cursor-text = #171723
+selection-background = #37304D
+selection-foreground = #EBEBF5
+
+palette = 0=#272739
+palette = 1=#DE7A81
+palette = 2=#83C385
+palette = 3=#E5BC6C
+palette = 4=#61B5EB
+palette = 5=#A98AE1
+palette = 6=#5EC9B7
+palette = 7=#BBBDD5
+palette = 8=#8284A6
+palette = 9=#DF5C6B
+palette = 10=#61B966
+palette = 11=#E0A92C
+palette = 12=#1DA7EE
+palette = 13=#9F72E5
+palette = 14=#20BDA8
+palette = 15=#EBEBF5

@@ -1,0 +1,19 @@
+# nullsequitur/albedo — Corona (light)
+[metadata]
+name = "Albedo Corona"
+author = "Lampros Trifyllis (nullsequitur)"
+origin_url = "https://github.com/nullsequitur/albedo"
+
+[colors]
+foreground = "#131420"
+background = "#FEFDFA"
+cursor_bg = "#893B8C"
+cursor_fg = "#FEFDFA"
+cursor_border = "#893B8C"
+selection_fg = "#131420"
+selection_bg = "#E3DCE8"
+scrollbar_thumb = "#C8C5BD"
+split = "#C8C5BD"
+
+ansi = ["#131420", "#9E3040", "#196723", "#8C6815", "#156A98", "#562E8B", "#137568", "#54576D"]
+brights = ["#6C6F84", "#87192F", "#0C5218", "#745611", "#0F567C", "#441777", "#115F54", "#2C2F45"]

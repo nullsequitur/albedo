@@ -1,0 +1,19 @@
+# nullsequitur/albedo — Penumbra (dark)
+[metadata]
+name = "Albedo Penumbra"
+author = "Lampros Trifyllis (nullsequitur)"
+origin_url = "https://github.com/nullsequitur/albedo"
+
+[colors]
+foreground = "#EDEDF6"
+background = "#222231"
+cursor_bg = "#CB8BCC"
+cursor_fg = "#222231"
+cursor_border = "#CB8BCC"
+selection_fg = "#EDEDF6"
+selection_bg = "#413B59"
+scrollbar_thumb = "#40405B"
+split = "#40405B"
+
+ansi = ["#333348", "#E08188", "#8BC78C", "#E9C276", "#6DBBEE", "#AF92E5", "#69CEBD", "#C1C3DB"]
+brights = ["#8E90B0", "#E06471", "#6ABD6D", "#E4AF3C", "#35ADF1", "#A57BE8", "#21C4AF", "#EDEDF6"]

@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "version": "1.0.0",
+  "name": "Albedo Umbra",
+  "description": "Shadow region where direct light is fully blocked. Deep dark slate canvas with light text.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "albedo-umbra@nullsequitur.com",
+      "strict_min_version": "60.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#0B0B14",
+      "frame_inactive": "#11111C",
+      "toolbar": "#171723",
+      "tab_text": "#EBEBF5",
+      "tab_background_text": "#9597B6",
+      "tab_line": "#A98AE1",
+      "tab_selected": "#171723",
+      "toolbar_field": "#1E1E2C",
+      "toolbar_field_text": "#EBEBF5",
+      "toolbar_field_border": "#33334B",
+      "toolbar_field_border_focus": "#A98AE1",
+      "toolbar_field_highlight": "#37304D",
+      "toolbar_field_highlight_text": "#EBEBF5",
+      "toolbar_top_separator": "#33334B",
+      "toolbar_bottom_separator": "#33334B",
+      "bookmark_text": "#BBBDD5",
+      "icons": "#BBBDD5",
+      "icons_attention": "#A98AE1",
+      "popup": "#11111C",
+      "popup_text": "#EBEBF5",
+      "popup_border": "#33334B",
+      "popup_highlight": "#272739",
+      "popup_highlight_text": "#EBEBF5",
+      "sidebar": "#11111C",
+      "sidebar_text": "#BBBDD5",
+      "sidebar_border": "#33334B",
+      "sidebar_highlight": "#272739",
+      "sidebar_highlight_text": "#EBEBF5",
+      "ntp_background": "#171723",
+      "ntp_text": "#EBEBF5"
+    }
+  }
+}

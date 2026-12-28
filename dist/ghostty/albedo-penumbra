@@ -1,0 +1,24 @@
+# nullsequitur/albedo — Penumbra (dark)
+background = #222231
+foreground = #EDEDF6
+cursor-color = #CB8BCC
+cursor-text = #222231
+selection-background = #413B59
+selection-foreground = #EDEDF6
+
+palette = 0=#333348
+palette = 1=#E08188
+palette = 2=#8BC78C
+palette = 3=#E9C276
+palette = 4=#6DBBEE
+palette = 5=#AF92E5
+palette = 6=#69CEBD
+palette = 7=#C1C3DB
+palette = 8=#8E90B0
+palette = 9=#E06471
+palette = 10=#6ABD6D
+palette = 11=#E4AF3C
+palette = 12=#35ADF1
+palette = 13=#A57BE8
+palette = 14=#21C4AF
+palette = 15=#EDEDF6

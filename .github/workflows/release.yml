@@ -1,0 +1,60 @@
+name: Release — Publish Compiled Albedo Assets
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify release tag matches palette version & dist/ is clean
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          python3 -c '
+          import json, os
+          from pathlib import Path
+          tag = os.environ["RELEASE_TAG"]
+          ver = json.loads(Path("palette/albedo.json").read_text(encoding="utf-8"))["version"]
+          assert tag == f"v{ver}", f"Tag {tag} does not match palette/albedo.json version v{ver}"
+          print(f"OK: tag {tag} matches palette/albedo.json")
+          '
+          python3 scripts/build.py --check
+      - name: Package release archive
+        run: |
+          mkdir -p release-assets
+          cp dist/albedo.css release-assets/
+          cp dist/manifest.json release-assets/
+          cp dist/shiki/*.json release-assets/
+          cp dist/obsidian/albedo.css release-assets/albedo-obsidian.css
+          cp dist/obsidian/albedo-penumbra.css release-assets/albedo-obsidian-penumbra.css
+          cp dist/obsidian/albedo-corona.css release-assets/albedo-obsidian-corona.css
+          cp dist/obsidian/albedo-penumbra-corona.css release-assets/albedo-obsidian-penumbra-corona.css
+          (cd dist && tar -czf ../release-assets/albedo-ports.tar.gz *)
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/* --clobber
+          else
+            gh release create "$RELEASE_TAG" release-assets/* \
+              --title "Albedo $RELEASE_TAG" \
+              --generate-notes
+          fi

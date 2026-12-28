@@ -1,0 +1,101 @@
+# nullsequitur/albedo — Umbra (dark)
+
+"attribute" = "violet"
+"comment" = { fg = "overlay2", modifiers = ["italic"] }
+"constant" = "amber"
+"constant.builtin" = "amber"
+"constant.character.escape" = "copper"
+"constant.numeric" = "amber"
+"constructor" = "teal"
+"function" = "gold"
+"function.builtin" = "gold"
+"function.macro" = "violet"
+"function.method" = "gold"
+"keyword" = "amethyst"
+"keyword.directive" = "violet"
+"label" = "violet"
+"namespace" = "teal"
+"operator" = "subtext0"
+"punctuation" = "subtext0"
+"special" = "copper"
+"string" = "sage"
+"string.regexp" = "copper"
+"tag" = "amethyst"
+"type" = "teal"
+"type.builtin" = "teal"
+"variable" = "text"
+"variable.builtin" = { fg = "rose", modifiers = ["italic"] }
+"variable.other.member" = "sapphire"
+"variable.parameter" = { fg = "maroon", modifiers = ["italic"] }
+
+"markup.heading" = { fg = "amethyst", modifiers = ["bold"] }
+"markup.bold" = { fg = "text", modifiers = ["bold"] }
+"markup.italic" = { fg = "subtext1", modifiers = ["italic"] }
+"markup.link.url" = { fg = "indigo", underline = { style = "line" } }
+"markup.quote" = { fg = "copper", modifiers = ["italic"] }
+"markup.raw" = "teal"
+
+"diff.plus" = "sage"
+"diff.delta" = "amber"
+"diff.minus" = "crimson"
+
+"diagnostic.error" = { underline = { color = "crimson", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "amber", style = "curl" } }
+"diagnostic.info" = { underline = { color = "teal", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "indigo", style = "curl" } }
+"error" = "crimson"
+"warning" = "amber"
+"info" = "teal"
+"hint" = "indigo"
+
+"ui.background" = { bg = "base" }
+"ui.text" = "text"
+"ui.text.focus" = { fg = "text", bg = "surface1", modifiers = ["bold"] }
+"ui.cursor" = { fg = "base", bg = "rose" }
+"ui.cursor.match" = { fg = "gold", bg = "surface1", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "surface0" }
+"ui.linenr" = "overlay1"
+"ui.linenr.selected" = { fg = "indigo", modifiers = ["bold"] }
+"ui.selection" = { bg = "selection" }
+"ui.selection.primary" = { bg = "selection" }
+"ui.statusline" = { fg = "subtext1", bg = "bg0" }
+"ui.statusline.inactive" = { fg = "overlay1", bg = "bg0" }
+"ui.statusline.normal" = { fg = "accent_fg", bg = "amethyst", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "accent_fg", bg = "sage", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "accent_fg", bg = "gold", modifiers = ["bold"] }
+"ui.popup" = { fg = "text", bg = "bg1" }
+"ui.window" = "surface2"
+"ui.menu" = { fg = "subtext1", bg = "bg1" }
+"ui.menu.selected" = { fg = "text", bg = "surface1", modifiers = ["bold"] }
+"ui.virtual.inlay-hint" = { fg = "overlay2", modifiers = ["italic"] }
+"ui.virtual.whitespace" = "surface2"
+
+[palette]
+bg0 = "#0B0B14"
+bg1 = "#11111C"
+base = "#171723"
+surface0 = "#1E1E2C"
+surface1 = "#272739"
+surface2 = "#33334B"
+overlay0 = "#4C4D6A"
+overlay1 = "#66678A"
+overlay2 = "#8284A6"
+subtext0 = "#9597B6"
+subtext1 = "#BBBDD5"
+text = "#EBEBF5"
+amethyst = "#A98AE1"
+violet = "#9CA1F4"
+indigo = "#6A98E5"
+sapphire = "#61B5EB"
+sky = "#65D6EC"
+teal = "#5EC9B7"
+sage = "#83C385"
+gold = "#E5BC6C"
+amber = "#E2A25F"
+copper = "#DB885A"
+coral = "#F49B87"
+crimson = "#DE7A81"
+maroon = "#EF96BE"
+rose = "#C683C7"
+accent_fg = "#11111A"
+selection = "#37304D"

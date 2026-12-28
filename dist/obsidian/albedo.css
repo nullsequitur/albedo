@@ -1,0 +1,106 @@
+/* nullsequitur/albedo v1.0.0 — Obsidian CSS Snippet (Umbra + Antumbra) */
+
+/* Dark: Umbra · Light: Antumbra */
+
+.theme-dark {
+  --background-primary: #171723;
+  --background-primary-alt: #11111C;
+  --background-secondary: #11111C;
+  --background-secondary-alt: #0B0B14;
+  --background-modifier-border: #33334B;
+  --background-modifier-hover: #272739;
+  --background-modifier-form-field: #1E1E2C;
+  --tab-background-active: #171723;
+  --text-normal: #EBEBF5;
+  --text-muted: #9597B6;
+  --text-faint: #8284A6;
+  --text-selection: #37304D;
+  --text-accent: #A98AE1;
+  --text-accent-hover: #6A98E5;
+  --link-color: #6A98E5;
+  --link-color-hover: #A98AE1;
+  --link-external-color: #61B5EB;
+  --checkbox-color: #A98AE1;
+  --text-error: #DE7A81;
+  --text-warning: #E2A25F;
+  --text-success: #83C385;
+  --interactive-accent: #A98AE1;
+  --interactive-accent-hover: #9CA1F4;
+  --text-on-accent: #11111A;
+  --code-background: #1E1E2C;
+  --code-normal: #EBEBF5;
+  --code-comment: #8284A6;
+  --code-keyword: #A98AE1;
+  --code-function: #E5BC6C;
+  --code-string: #83C385;
+  --code-value: #E2A25F;
+  --code-operator: #9597B6;
+  --code-property: #61B5EB;
+  --code-tag: #A98AE1;
+  --code-punctuation: #9597B6;
+  --code-important: #DE7A81;
+  --h1-color: #A98AE1;
+  --h2-color: #EBEBF5;
+  --h3-color: #BBBDD5;
+  --h4-color: #BBBDD5;
+  --h5-color: #9597B6;
+  --h6-color: #9597B6;
+  --blockquote-border-color: #DB885A;
+  --tag-color: #6A98E5;
+  --tag-background: #1E1E2C;
+  --graph-line: #33334B;
+  --graph-node: #A98AE1;
+  --graph-node-focused: #E5BC6C;
+}
+
+.theme-light {
+  --background-primary: #FBF8EF;
+  --background-primary-alt: #EAE6DB;
+  --background-secondary: #EAE6DB;
+  --background-secondary-alt: #E1DDD2;
+  --background-modifier-border: #C5C0B3;
+  --background-modifier-hover: #D5D1C5;
+  --background-modifier-form-field: #F2EFE6;
+  --tab-background-active: #FBF8EF;
+  --text-normal: #1B1C2B;
+  --text-muted: #585B71;
+  --text-faint: #696B7E;
+  --text-selection: #E1D8E0;
+  --text-accent: #59318F;
+  --text-accent-hover: #194897;
+  --link-color: #194897;
+  --link-color-hover: #59318F;
+  --link-external-color: #166E9D;
+  --checkbox-color: #59318F;
+  --text-error: #A23343;
+  --text-warning: #7B4B0D;
+  --text-success: #1C6A24;
+  --interactive-accent: #59318F;
+  --interactive-accent-hover: #4F4DAF;
+  --text-on-accent: #FAF9F5;
+  --code-background: #F2EFE6;
+  --code-normal: #1B1C2B;
+  --code-comment: #696B7E;
+  --code-keyword: #59318F;
+  --code-function: #886513;
+  --code-string: #1C6A24;
+  --code-value: #7B4B0D;
+  --code-operator: #585B71;
+  --code-property: #166E9D;
+  --code-tag: #59318F;
+  --code-punctuation: #585B71;
+  --code-important: #A23343;
+  --h1-color: #59318F;
+  --h2-color: #1B1C2B;
+  --h3-color: #32354C;
+  --h4-color: #32354C;
+  --h5-color: #585B71;
+  --h6-color: #585B71;
+  --blockquote-border-color: #9D4D19;
+  --tag-color: #194897;
+  --tag-background: #F2EFE6;
+  --graph-line: #C5C0B3;
+  --graph-node: #59318F;
+  --graph-node-focused: #886513;
+}
+

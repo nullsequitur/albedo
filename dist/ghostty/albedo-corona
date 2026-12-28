@@ -1,0 +1,24 @@
+# nullsequitur/albedo — Corona (light)
+background = #FEFDFA
+foreground = #131420
+cursor-color = #893B8C
+cursor-text = #FEFDFA
+selection-background = #E3DCE8
+selection-foreground = #131420
+
+palette = 0=#131420
+palette = 1=#9E3040
+palette = 2=#196723
+palette = 3=#8C6815
+palette = 4=#156A98
+palette = 5=#562E8B
+palette = 6=#137568
+palette = 7=#54576D
+palette = 8=#6C6F84
+palette = 9=#87192F
+palette = 10=#0C5218
+palette = 11=#745611
+palette = 12=#0F567C
+palette = 13=#441777
+palette = 14=#115F54
+palette = 15=#2C2F45

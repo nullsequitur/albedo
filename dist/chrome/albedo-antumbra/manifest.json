@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Albedo Antumbra",
+  "description": "Shadow region past the umbra where the Sun appears as a bright ring. Warm cream paper canvas with dark slate text.",
+  "theme": {
+    "colors": {
+      "frame": [
+        225,
+        221,
+        210
+      ],
+      "frame_inactive": [
+        234,
+        230,
+        219
+      ],
+      "toolbar": [
+        251,
+        248,
+        239
+      ],
+      "tab_text": [
+        27,
+        28,
+        43
+      ],
+      "tab_background_text": [
+        88,
+        91,
+        113
+      ],
+      "bookmark_text": [
+        50,
+        53,
+        76
+      ],
+      "ntp_background": [
+        251,
+        248,
+        239
+      ],
+      "ntp_text": [
+        27,
+        28,
+        43
+      ],
+      "ntp_link": [
+        25,
+        72,
+        151
+      ],
+      "omnibox_background": [
+        242,
+        239,
+        230
+      ],
+      "omnibox_text": [
+        27,
+        28,
+        43
+      ],
+      "toolbar_button_icon": [
+        50,
+        53,
+        76
+      ]
+    }
+  }
+}

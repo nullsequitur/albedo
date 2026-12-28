@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Albedo Umbra",
+  "description": "Shadow region where direct light is fully blocked. Deep dark slate canvas with light text.",
+  "theme": {
+    "colors": {
+      "frame": [
+        11,
+        11,
+        20
+      ],
+      "frame_inactive": [
+        17,
+        17,
+        28
+      ],
+      "toolbar": [
+        23,
+        23,
+        35
+      ],
+      "tab_text": [
+        235,
+        235,
+        245
+      ],
+      "tab_background_text": [
+        149,
+        151,
+        182
+      ],
+      "bookmark_text": [
+        187,
+        189,
+        213
+      ],
+      "ntp_background": [
+        23,
+        23,
+        35
+      ],
+      "ntp_text": [
+        235,
+        235,
+        245
+      ],
+      "ntp_link": [
+        106,
+        152,
+        229
+      ],
+      "omnibox_background": [
+        30,
+        30,
+        44
+      ],
+      "omnibox_text": [
+        235,
+        235,
+        245
+      ],
+      "toolbar_button_icon": [
+        187,
+        189,
+        213
+      ]
+    }
+  }
+}

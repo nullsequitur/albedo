@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "version": "1.0.0",
+  "name": "Albedo Antumbra",
+  "description": "Shadow region past the umbra where the Sun appears as a bright ring. Warm cream paper canvas with dark slate text.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "albedo-antumbra@nullsequitur.com",
+      "strict_min_version": "60.0"
+    }
+  },
+  "theme": {
+    "colors": {
+      "frame": "#E1DDD2",
+      "frame_inactive": "#EAE6DB",
+      "toolbar": "#FBF8EF",
+      "tab_text": "#1B1C2B",
+      "tab_background_text": "#585B71",
+      "tab_line": "#59318F",
+      "tab_selected": "#FBF8EF",
+      "toolbar_field": "#F2EFE6",
+      "toolbar_field_text": "#1B1C2B",
+      "toolbar_field_border": "#C5C0B3",
+      "toolbar_field_border_focus": "#59318F",
+      "toolbar_field_highlight": "#E1D8E0",
+      "toolbar_field_highlight_text": "#1B1C2B",
+      "toolbar_top_separator": "#C5C0B3",
+      "toolbar_bottom_separator": "#C5C0B3",
+      "bookmark_text": "#32354C",
+      "icons": "#32354C",
+      "icons_attention": "#59318F",
+      "popup": "#EAE6DB",
+      "popup_text": "#1B1C2B",
+      "popup_border": "#C5C0B3",
+      "popup_highlight": "#D5D1C5",
+      "popup_highlight_text": "#1B1C2B",
+      "sidebar": "#EAE6DB",
+      "sidebar_text": "#32354C",
+      "sidebar_border": "#C5C0B3",
+      "sidebar_highlight": "#D5D1C5",
+      "sidebar_highlight_text": "#1B1C2B",
+      "ntp_background": "#FBF8EF",
+      "ntp_text": "#1B1C2B"
+    }
+  }
+}

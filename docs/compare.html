@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="albedo-umbra">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare · Albedo Color System</title>
+  <meta name="description" content="Compare Albedo side by side or with an interactive split-wipe slider against Catppuccin, Tokyo Night, Gruvbox, Nord, Rosé Pine, Flexoki, Dracula, Kanagawa, Everforest, Solarized, One, and GitHub themes." />
+  <link rel="canonical" href="https://albedo.nullsequitur.com/compare.html" />
+  <meta property="og:title" content="Compare · Albedo Color System" />
+  <meta property="og:description" content="Compare Albedo side by side or with an interactive split-wipe slider against popular dark and light color themes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://albedo.nullsequitur.com/compare.html" />
+  <meta property="og:image" content="https://albedo.nullsequitur.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta property="og:image:alt" content="Albedo four-flavor eclipse-inspired color system: Umbra, Penumbra, Antumbra, Corona" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://albedo.nullsequitur.com/og-image.png" />
+  <script src="./theme-init.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dist/albedo.css" />
+  <link rel="stylesheet" href="./shared.css" />
+  <style>
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.65rem 1.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .intro-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+    .intro-bar p {
+      color: var(--albedo-subtext1);
+      font-size: 0.9rem;
+      max-width: 68ch;
+      line-height: 1.55;
+    }
+
+    /* Controls & 4-Row Flavor-Grouped Quick Comparisons */
+    .toolbar {
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: var(--radius);
+      box-shadow: var(--albedo-shadow);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+    .picker-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .picker-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--albedo-subtext0);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    select {
+      appearance: none;
+      max-width: 100%;
+      min-width: 0;
+      background: var(--albedo-surface0);
+      color: var(--albedo-text);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 7px;
+      padding: 0.36rem 1.75rem 0.36rem 0.68rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--albedo-subtext0) 50%),
+                        linear-gradient(135deg, var(--albedo-subtext0) 50%, transparent 50%);
+      background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    select:hover { border-color: var(--albedo-amethyst); }
+
+    .swap-btn {
+      appearance: none;
+      background: var(--albedo-surface0);
+      color: var(--albedo-subtext1);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 7px;
+      width: 32px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .swap-btn:hover { border-color: var(--albedo-amethyst); color: var(--albedo-text); }
+
+    .presets {
+      display: flex;
+      flex-direction: column;
+      gap: 0.44rem;
+      padding-top: 0.68rem;
+      border-top: 1px solid var(--albedo-surface1);
+    }
+    .preset-row {
+      display: grid;
+      grid-template-columns: 7.4rem minmax(0, 1fr);
+      align-items: start;
+      gap: 0.45rem 0.7rem;
+    }
+    .preset-row-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--albedo-subtext1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding-top: 0.18rem;
+    }
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem;
+    }
+    .preset-btn {
+      appearance: none;
+      background: var(--albedo-bg1);
+      color: var(--albedo-subtext1);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 999px;
+      padding: 0.19rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--albedo-amethyst); color: var(--albedo-text); }
+    .preset-btn.active {
+      background: var(--albedo-surface1);
+      border-color: var(--albedo-amethyst);
+      color: var(--albedo-text);
+      font-weight: 600;
+    }
+
+    /* Stage Header with Buffer Tabs */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .stage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .buf-tabs { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+    .buf-tab {
+      appearance: none;
+      background: var(--albedo-base);
+      color: var(--albedo-subtext0);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 6px;
+      padding: 0.26rem 0.64rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .buf-tab:hover { color: var(--albedo-text); border-color: var(--albedo-amethyst); }
+    .buf-tab.active {
+      background: var(--albedo-surface1);
+      color: var(--albedo-text);
+      border-color: var(--albedo-amethyst);
+      font-weight: 600;
+    }
+    .stage-hint {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--albedo-subtext0);
+    }
+
+    /* Side-by-Side Stage */
+    .sbs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.05rem;
+    }
+
+    .code-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid;
+      box-shadow: var(--albedo-shadow);
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.66;
+      display: flex;
+      flex-direction: column;
+    }
+    .code-head {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.74rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    }
+    .code-head a { color: inherit; font-size: 0.71rem; }
+    .code-head a:hover { text-decoration: underline; }
+
+    .code-body {
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      white-space: pre;
+      flex: 1;
+    }
+    .ln {
+      user-select: none;
+      display: inline-block;
+      width: 2.2ch;
+      text-align: right;
+      margin-right: 1rem;
+    }
+    .line-hl {
+      display: block;
+      margin: 0 -1.1rem;
+      padding: 0 1.1rem;
+    }
+    .code-foot {
+      padding: 0.48rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.69rem;
+      border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    }
+    .mini-strip { display: flex; gap: 3px; }
+    .mini-dot { width: 10px; height: 10px; border-radius: 3px; }
+
+    /* Centered Split-Wipe Slider Stage */
+    .wipe-shell {
+      max-width: 840px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .wipe-chrome {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--albedo-surface2);
+      border-bottom: none;
+      border-radius: var(--radius) var(--radius) 0 0;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+    .wipe-chrome-side {
+      padding: 0.52rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .wipe-chrome-left {
+      border-right: 1px solid var(--albedo-surface2);
+    }
+    .wipe-chrome-side a { color: inherit; font-size: 0.71rem; }
+    .wipe-chrome-side a:hover { text-decoration: underline; }
+
+    .wipe-stage {
+      position: relative;
+      border-radius: 0 0 var(--radius) var(--radius);
+      border: 1px solid var(--albedo-surface2);
+      box-shadow: var(--albedo-shadow);
+      user-select: none;
+      cursor: ew-resize;
+      overflow: visible;
+    }
+    .wipe-layers {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px);
+    }
+    .wipe-layer {
+      width: 100%;
+      font-family: var(--font-mono);
+      font-size: 0.79rem;
+      line-height: 1.66;
+    }
+    .wipe-code-wrap {
+      padding: 1.1rem 1.2rem;
+      overflow-x: auto;
+    }
+    #wipe-scroll-l { overflow-x: hidden; }
+    .wipe-code-center {
+      width: fit-content;
+      margin: 0 auto;
+      white-space: pre;
+    }
+    .wipe-code-center .line-hl {
+      margin: 0 -0.75rem;
+      padding: 0 0.75rem;
+      border-radius: 4px;
+    }
+    .wipe-left {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .wipe-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--albedo-amethyst);
+      z-index: 4;
+      transform: translateX(-1px);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--albedo-bg0) 40%, transparent);
+      pointer-events: none;
+    }
+    .wipe-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--albedo-amethyst);
+      color: var(--albedo-accent-fg);
+      border: 2px solid var(--albedo-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--albedo-shadow);
+      cursor: ew-resize;
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .wipe-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--albedo-subtext0);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Credits Section */
+    .credits-sec {
+      padding-top: 1.5rem;
+      margin-top: 0.75rem;
+      border-top: 1px solid var(--albedo-surface2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .credits-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.55rem;
+    }
+    .credit-item {
+      background: var(--albedo-base);
+      border: 1px solid var(--albedo-surface2);
+      border-radius: 8px;
+      padding: 0.62rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+    }
+    .credit-name { font-weight: 600; font-size: 0.88rem; color: var(--albedo-text); }
+    .credit-link { font-family: var(--font-mono); font-size: 0.74rem; }
+
+    [data-theme="albedo-antumbra"] .buf-tab,
+    [data-theme="albedo-corona"] .buf-tab,
+    [data-theme="albedo-antumbra"] .credit-item,
+    [data-theme="albedo-corona"] .credit-item {
+      background: var(--albedo-surface0);
+    }
+    [data-theme="albedo-antumbra"] .buf-tab.active,
+    [data-theme="albedo-corona"] .buf-tab.active {
+      background: var(--albedo-surface1);
+    }
+
+    @media (max-width: 900px) {
+      .sbs-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .preset-row { grid-template-columns: 1fr; gap: 0.3rem; }
+      .picker-group { width: 100%; }
+      .picker-group select { flex: 1 1 180px; }
+      .wipe-chrome { grid-template-columns: 1fr; }
+      .wipe-chrome-left { border-right: none; border-bottom: 1px solid var(--albedo-surface2); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="./index.html" aria-label="Albedo home" data-albedo-wordmark="nav"></a>
+
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./index.html">Overview</a>
+          <a class="nav-hide-sm" href="./index.html#preview">Preview</a>
+          <a class="nav-hide-sm" href="./index.html#palette">Palette</a>
+          <a class="nav-hide-sm" href="./index.html#install">Install</a>
+          <a aria-current="page" href="./compare.html">Compare</a>
+          <a href="https://github.com/nullsequitur/albedo" aria-label="GitHub repository">
+            <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span class="nav-gh-label">GitHub</span>
+          </a>
+        </nav>
+
+        <div class="theme-dropdown" id="dd">
+          <button class="theme-trigger" id="dd-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="dd-menu" aria-label="Theme" title="Click to cycle page theme, hover to select">
+            <span class="dot" id="dd-dot" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu" id="dd-menu" role="menu" aria-labelledby="dd-btn"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="intro-bar">
+      <h1>Compare Themes</h1>
+      <p>
+        Compare Albedo against popular dark and light color schemes in the same syntax buffer.<br />
+        Missing your favorite theme? <a href="https://github.com/nullsequitur/albedo/pulls">PRs are welcome</a>.
+      </p>
+    </section>
+
+    <section class="toolbar" aria-label="Comparison controls">
+      <div class="toolbar-row">
+        <div class="picker-group">
+          <label class="picker-label" for="left-select">Left</label>
+          <select id="left-select"></select>
+          <button class="swap-btn" id="swap-btn" type="button" title="Swap left and right themes" aria-label="Swap left and right themes">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5.5h11M10.5 2.5l3 3-3 3M13.5 10.5h-11M5.5 7.5l-3 3 3 3"/>
+            </svg>
+          </button>
+          <label class="picker-label" for="right-select">Right</label>
+          <select id="right-select"></select>
+        </div>
+
+        <div class="seg" role="group" aria-label="Comparison view mode">
+          <button class="seg-btn active" type="button" id="mode-sbs" aria-pressed="true">Side by Side</button>
+          <button class="seg-btn" type="button" id="mode-wipe" aria-pressed="false">Split Wipe</button>
+        </div>
+      </div>
+
+      <div class="presets" id="presets" role="region" aria-label="Quick comparisons"></div>
+    </section>
+
+    <section class="stage-wrap">
+      <div class="stage-head">
+        <div class="buf-tabs" id="buf-tabs" role="group" aria-label="Code preview language"></div>
+        <span class="stage-hint" id="stage-hint">Live WCAG text and comment contrast shown on each card</span>
+      </div>
+      <div id="stage"></div>
+    </section>
+
+    <section class="credits-sec">
+      <h2>Themes Compared</h2>
+      <p style="font-size:0.86rem; color:var(--albedo-subtext0); max-width:72ch;">
+        External themes used in the comparisons.
+      </p>
+      <div class="credits-list" id="credits-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>MIT License · Created by <a href="https://nullsequitur.com">nullsequitur</a></span>
+      <span>
+        <a href="https://github.com/nullsequitur/albedo">GitHub</a> ·
+        <a href="https://github.com/nullsequitur/albedo/releases/latest">Releases</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="./shared.js"></script>
+  <script src="./snippets.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var Shared = window.AlbedoShared;
+      var Snippets = window.AlbedoSnippets;
+      Shared.injectWordmarks();
+
+      var PRESET_GROUPS = [
+        {
+          flavorId: 'albedo-umbra',
+          label: 'Umbra',
+          pairs: [
+            ['tokyonight-night', 'Tokyo Night'],
+            ['catppuccin-mocha', 'Catppuccin Mocha'],
+            ['rosepine-main', 'Rosé Pine'],
+            ['flexoki-dark', 'Flexoki Dark'],
+            ['gruvbox-dark-hard', 'Gruvbox Dark Hard'],
+            ['kanagawa-wave', 'Kanagawa Wave'],
+            ['github-dark', 'GitHub Dark']
+          ]
+        },
+        {
+          flavorId: 'albedo-penumbra',
+          label: 'Penumbra',
+          pairs: [
+            ['catppuccin-macchiato', 'Catppuccin Macchiato'],
+            ['catppuccin-frappe', 'Catppuccin Frappé'],
+            ['tokyonight-storm', 'Tokyo Night Storm'],
+            ['tokyonight-moon', 'Tokyo Night Moon'],
+            ['rosepine-moon', 'Rosé Pine Moon'],
+            ['dracula', 'Dracula'],
+            ['nord', 'Nord Polar Night'],
+            ['gruvbox-dark', 'Gruvbox Medium'],
+            ['onedark', 'One Dark'],
+            ['everforest-dark', 'Everforest Dark']
+          ]
+        },
+        {
+          flavorId: 'albedo-antumbra',
+          label: 'Antumbra',
+          pairs: [
+            ['flexoki-light', 'Flexoki Light'],
+            ['gruvbox-light-hard', 'Gruvbox Light Hard'],
+            ['rosepine-dawn', 'Rosé Pine Dawn'],
+            ['solarized-light', 'Solarized Light'],
+            ['everforest-light', 'Everforest Light']
+          ]
+        },
+        {
+          flavorId: 'albedo-corona',
+          label: 'Corona',
+          pairs: [
+            ['catppuccin-latte', 'Catppuccin Latte'],
+            ['nord-light', 'Nord Snow Storm'],
+            ['tokyonight-day', 'Tokyo Night Day'],
+            ['github-light', 'GitHub Light'],
+            ['onelight', 'One Light']
+          ]
+        }
+      ];
+
+      var BUFFERS = Snippets.LANGUAGES.concat([{ id: 'term', label: 'Shell' }]);
+
+      var pageFlavors = [];
+      var themes = {};
+      var credits = [];
+      var params = new URLSearchParams(window.location.search);
+      var initTheme = document.documentElement.getAttribute('data-theme');
+      var pageFlavorIdx = 0;
+      var requestedLeft = params.get('left') || 'albedo-umbra';
+      var requestedRight = params.get('right') || 'tokyonight-night';
+      var leftId = requestedLeft;
+      var rightId = requestedRight;
+      var viewMode = params.get('mode') === 'wipe' ? 'wipe' : 'sbs';
+      var activeBuf = BUFFERS.some(function (b) { return b.id === params.get('buf'); }) ? params.get('buf') : 'py';
+      var wipePct = 50;
+      var themesReady = false;
+
+      var dropdown = Shared.initThemeDropdown({
+        getFlavors: function () { return pageFlavors; },
+        getActiveIdx: function () { return pageFlavorIdx; },
+        onSelect: function (idx) {
+          pageFlavorIdx = idx;
+          renderPageTheme(true);
+        }
+      });
+
+      function renderPageTheme(persist) {
+        if (!pageFlavors.length) return;
+        var f = pageFlavors[pageFlavorIdx] || pageFlavors[0];
+        document.documentElement.setAttribute('data-theme', f.id);
+        if (persist) {
+          try { localStorage.setItem('albedo-flavor', f.id); } catch (e) {}
+        }
+        dropdown.render();
+      }
+
+      function renderBuffer(id, t) {
+        return id === 'term' ? Snippets.renderShell(t) : Snippets.renderCode(id, t);
+      }
+
+      function uniqueCardDots(t) {
+        var raw = [t.keyword, t.decorator, t.fn, t.type, t.string, t.number, t.error];
+        var out = [];
+        for (var i = 0; i < raw.length; i++) {
+          if (raw[i] && out.indexOf(raw[i]) < 0) out.push(raw[i]);
+        }
+        return out;
+      }
+
+      function renderThemeCard(t) {
+        var dots = uniqueCardDots(t);
+        var txtC = Shared.wcagRatio(t.text, t.base);
+        var cmC = Shared.wcagRatio(t.comment, t.base);
+        return '<div class="code-card" style="background:' + t.base + '; color:' + t.text + '; border-color:' + t.border + ';">' +
+          '<div class="code-head" style="background:' + t.bg1 + '; color:' + t.subtext + ';">' +
+            '<span style="font-weight:600; color:' + t.text + ';">' + t.name + '</span>' +
+            '<a href="' + t.repo + '" target="_blank" rel="noopener">' + t.repoLabel + '</a>' +
+          '</div>' +
+          '<div class="code-body">' + renderBuffer(activeBuf, t) + '</div>' +
+          '<div class="code-foot" style="background:' + t.bg0 + '; color:' + t.subtext + ';">' +
+            '<span>Text ' + txtC + ':1 · Comments ' + cmC + ':1 · ' + t.base + '</span>' +
+            '<span class="mini-strip">' + dots.map(function (c) { return '<span class="mini-dot" style="background:' + c + ';"></span>'; }).join('') + '</span>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function ensureValidSelection() {
+        var keys = Object.keys(themes);
+        if (!keys.length) return;
+        if (!themes[leftId]) leftId = themes['albedo-umbra'] ? 'albedo-umbra' : keys[0];
+        if (!themes[rightId]) {
+          rightId = themes['tokyonight-night']
+            ? 'tokyonight-night'
+            : (themes['albedo-penumbra'] ? 'albedo-penumbra' : (keys[1] || keys[0]));
+        }
+      }
+
+      function syncUrl() {
+        if (!themesReady) return;
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('left', leftId);
+          u.searchParams.set('right', rightId);
+          u.searchParams.set('mode', viewMode);
+          u.searchParams.set('buf', activeBuf);
+          history.replaceState(null, '', u.pathname + u.search);
+        } catch (e) {}
+      }
+
+      function populateSelects() {
+        ensureValidSelection();
+        var seenGroups = [];
+        Object.values(themes).forEach(function (v) {
+          if (seenGroups.indexOf(v.group) < 0) seenGroups.push(v.group);
+        });
+        var html = seenGroups.map(function (g) {
+          var opts = Object.entries(themes)
+            .filter(function (entry) { return entry[1].group === g; })
+            .map(function (entry) { return '<option value="' + entry[0] + '">' + entry[1].name + ' (' + entry[1].mode + ')</option>'; })
+            .join('');
+          return opts ? '<optgroup label="' + g + '">' + opts + '</optgroup>' : '';
+        }).join('');
+        var ls = document.getElementById('left-select');
+        var rs = document.getElementById('right-select');
+        ls.innerHTML = html;
+        rs.innerHTML = html;
+        ls.value = leftId;
+        rs.value = rightId;
+      }
+
+      function renderPresets() {
+        var box = document.getElementById('presets');
+        var existing = box.querySelectorAll('[data-pair-l]');
+        if (existing.length) {
+          existing.forEach(function (btn) {
+            var active = btn.getAttribute('data-pair-l') === leftId && btn.getAttribute('data-pair-r') === rightId;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          return;
+        }
+        box.innerHTML = PRESET_GROUPS.map(function (grp) {
+          var fl = pageFlavors.find(function (x) { return x.id === grp.flavorId; });
+          var dotStyle = fl ? 'background:' + fl.swatch.base + '; box-shadow:inset 0 0 0 2px ' + fl.swatch.accent + ';' : '';
+          var chips = grp.pairs.map(function (pair) {
+            var rightKey = pair[0];
+            var lbl = pair[1];
+            if (!themes[rightKey]) return '';
+            var active = leftId === grp.flavorId && rightId === rightKey;
+            return '<button type="button" class="preset-btn ' + (active ? 'active' : '') + '" aria-pressed="' + active + '" data-pair-l="' + grp.flavorId + '" data-pair-r="' + rightKey + '">' + lbl + '</button>';
+          }).join('');
+          return '<div class="preset-row">' +
+            '<span class="preset-row-label"><span class="dot dot-sm" style="' + dotStyle + '" aria-hidden="true"></span><span>' + grp.label + '</span></span>' +
+            '<div class="preset-chips">' + chips + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderBufTabs() {
+        document.getElementById('buf-tabs').innerHTML = BUFFERS.map(function (b) {
+          var active = b.id === activeBuf;
+          return '<button type="button" class="buf-tab ' + (active ? 'active' : '') + '" aria-pressed="' + active + '" data-buf="' + b.id + '">' + b.label + '</button>';
+        }).join('');
+      }
+
+      function renderCredits() {
+        document.getElementById('credits-list').innerHTML = credits.map(function (c) {
+          return '<div class="credit-item">' +
+            '<span class="credit-name">' + c.name + '</span>' +
+            '<a class="credit-link" href="' + c.url + '" target="_blank" rel="noopener">' + c.label + '</a>' +
+          '</div>';
+        }).join('');
+      }
+
+      function setWipe(val) {
+        wipePct = Number(val);
+        var left = document.getElementById('wipe-left');
+        var div = document.getElementById('wipe-divider');
+        var lbl = document.getElementById('wipe-pct-label');
+        var handle = document.getElementById('wipe-handle');
+        if (left) left.style.clipPath = 'inset(0 ' + (100 - wipePct) + '% 0 0)';
+        if (div) div.style.left = wipePct + '%';
+        if (lbl) lbl.textContent = Math.round(wipePct) + '%';
+        if (handle) handle.setAttribute('aria-valuenow', String(Math.round(wipePct)));
+      }
+
+      function renderStage(rebuildTabs) {
+        if (themesReady) {
+          ensureValidSelection();
+          syncUrl();
+        }
+        renderPresets();
+        if (rebuildTabs) renderBufTabs();
+        else {
+          document.querySelectorAll('#buf-tabs .buf-tab').forEach(function (btn) {
+            var active = btn.getAttribute('data-buf') === activeBuf;
+            btn.classList.toggle('active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+        }
+
+        var isSbs = viewMode === 'sbs';
+        document.getElementById('mode-sbs').classList.toggle('active', isSbs);
+        document.getElementById('mode-sbs').setAttribute('aria-pressed', String(isSbs));
+        document.getElementById('mode-wipe').classList.toggle('active', !isSbs);
+        document.getElementById('mode-wipe').setAttribute('aria-pressed', String(!isSbs));
+        document.getElementById('stage-hint').textContent = viewMode === 'wipe'
+          ? 'Drag divider or focus handle and use left and right arrow keys'
+          : 'Live WCAG text and comment contrast shown on each card';
+
+        var L = themes[leftId];
+        var R = themes[rightId];
+        var stage = document.getElementById('stage');
+        if (!L || !R) return;
+
+        if (viewMode === 'sbs') {
+          stage.innerHTML = '<div class="sbs-grid">' + renderThemeCard(L) + renderThemeCard(R) + '</div>';
+          return;
+        }
+
+        var lTxt = Shared.wcagRatio(L.text, L.base);
+        var lCm = Shared.wcagRatio(L.comment, L.base);
+        var rTxt = Shared.wcagRatio(R.text, R.base);
+        var rCm = Shared.wcagRatio(R.comment, R.base);
+
+        stage.innerHTML =
+          '<div class="wipe-shell">' +
+            '<div class="wipe-chrome">' +
+              '<div class="wipe-chrome-side wipe-chrome-left" style="background:' + L.bg1 + '; color:' + L.text + ';">' +
+                '<strong>Left: ' + L.name + '</strong>' +
+                '<a href="' + L.repo + '" target="_blank" rel="noopener">' + L.repoLabel + '</a>' +
+              '</div>' +
+              '<div class="wipe-chrome-side" style="background:' + R.bg1 + '; color:' + R.text + ';">' +
+                '<strong>Right: ' + R.name + '</strong>' +
+                '<a href="' + R.repo + '" target="_blank" rel="noopener">' + R.repoLabel + '</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wipe-stage" id="wipe-stage">' +
+              '<div class="wipe-layers">' +
+                '<div class="wipe-layer" style="background:' + R.base + '; color:' + R.text + ';">' +
+                  '<div class="wipe-code-wrap" id="wipe-scroll-r"><div class="wipe-code-center">' + renderBuffer(activeBuf, R) + '</div></div>' +
+                '</div>' +
+                '<div class="wipe-layer wipe-left" id="wipe-left" style="background:' + L.base + '; color:' + L.text + '; clip-path: inset(0 ' + (100 - wipePct) + '% 0 0);">' +
+                  '<div class="wipe-code-wrap" id="wipe-scroll-l"><div class="wipe-code-center">' + renderBuffer(activeBuf, L) + '</div></div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="wipe-divider" id="wipe-divider" style="left:' + wipePct + '%;">' +
+                '<div class="wipe-handle" id="wipe-handle" tabindex="0" role="slider" aria-label="Split wipe position" aria-valuemin="2" aria-valuemax="98" aria-valuenow="' + Math.round(wipePct) + '">' +
+                  '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                    '<path d="M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5"/>' +
+                  '</svg>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wipe-caption">' +
+              '<span>Left: <strong style="color:var(--albedo-text);">' + L.name + '</strong> (Text ' + lTxt + ':1 · Comments ' + lCm + ':1)</span>' +
+              '<span id="wipe-pct-label">' + Math.round(wipePct) + '%</span>' +
+              '<span>Right: <strong style="color:var(--albedo-text);">' + R.name + '</strong> (Text ' + rTxt + ':1 · Comments ' + rCm + ':1)</span>' +
+            '</div>' +
+          '</div>';
+
+        var box = document.getElementById('wipe-stage');
+        var handle = document.getElementById('wipe-handle');
+        var scrollR = document.getElementById('wipe-scroll-r');
+        var scrollL = document.getElementById('wipe-scroll-l');
+
+        if (scrollR && scrollL) {
+          scrollR.addEventListener('scroll', function () { scrollL.scrollLeft = scrollR.scrollLeft; });
+        }
+
+        var dragging = false;
+        var move = function (clientX) {
+          var rect = box.getBoundingClientRect();
+          var pct = Math.max(2, Math.min(98, ((clientX - rect.left) / rect.width) * 100));
+          setWipe(pct);
+        };
+        box.addEventListener('pointerdown', function (e) {
+          if (e.target.closest('a, button, input')) return;
+          var onHandle = Boolean(e.target.closest('#wipe-handle'));
+          if (e.pointerType === 'touch' && !onHandle) return;
+          if (!onHandle && scrollR && scrollR.scrollWidth > scrollR.clientWidth) {
+            var sr = scrollR.getBoundingClientRect();
+            if (e.clientY >= sr.bottom - 18) return;
+          }
+          dragging = true;
+          box.setPointerCapture(e.pointerId);
+          move(e.clientX);
+        });
+        box.addEventListener('pointermove', function (e) { if (dragging) move(e.clientX); });
+        box.addEventListener('pointerup', function () { dragging = false; });
+        box.addEventListener('pointercancel', function () { dragging = false; });
+
+        handle.addEventListener('keydown', function (e) {
+          var step = e.shiftKey ? 10 : 2;
+          if (e.key === 'ArrowLeft') { e.preventDefault(); setWipe(Math.max(2, wipePct - step)); }
+          else if (e.key === 'ArrowRight') { e.preventDefault(); setWipe(Math.min(98, wipePct + step)); }
+          else if (e.key === 'Home') { e.preventDefault(); setWipe(2); }
+          else if (e.key === 'End') { e.preventDefault(); setWipe(98); }
+        });
+      }
+
+      function applyPair(l, r) {
+        if (!themes[l] || !themes[r]) return;
+        leftId = l;
+        rightId = r;
+        document.getElementById('left-select').value = l;
+        document.getElementById('right-select').value = r;
+        renderStage(false);
+      }
+
+      document.getElementById('left-select').addEventListener('change', function (e) { leftId = e.target.value; renderStage(false); });
+      document.getElementById('right-select').addEventListener('change', function (e) { rightId = e.target.value; renderStage(false); });
+      document.getElementById('swap-btn').addEventListener('click', function () { applyPair(rightId, leftId); });
+      document.getElementById('mode-sbs').addEventListener('click', function () { viewMode = 'sbs'; renderStage(false); });
+      document.getElementById('mode-wipe').addEventListener('click', function () { viewMode = 'wipe'; renderStage(false); });
+
+      document.getElementById('presets').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-pair-l]');
+        if (!btn) return;
+        applyPair(btn.getAttribute('data-pair-l'), btn.getAttribute('data-pair-r'));
+      });
+
+      document.getElementById('buf-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-buf]');
+        if (!btn) return;
+        activeBuf = btn.getAttribute('data-buf');
+        renderStage(false);
+      });
+
+      Promise.all([
+        fetch('./compare-themes.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        Shared.loadManifest().catch(function () { return null; })
+      ]).then(function (results) {
+        var ext = results[0];
+        var manifest = results[1];
+        if (manifest && manifest.flavors && manifest.flavors.length) {
+          pageFlavors = manifest.flavors;
+          pageFlavorIdx = Math.max(0, pageFlavors.findIndex(function (f) { return f.id === initTheme; }));
+          pageFlavors.forEach(function (fl) {
+            themes[fl.id] = Shared.albedoFlavorToCompareTheme(fl);
+          });
+        }
+        if (ext && ext.themes) Object.assign(themes, ext.themes);
+        if (ext && ext.credits) credits = ext.credits;
+        leftId = requestedLeft;
+        rightId = requestedRight;
+        themesReady = true;
+        populateSelects();
+        renderPageTheme(false);
+        renderCredits();
+        renderStage(true);
+      });
+    })();
+  </script>
+</body>
+</html>

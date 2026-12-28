@@ -1,0 +1,31 @@
+name: CI — Contrast & Build Verification
+
+on:
+  push:
+    branches: ["main", "dev"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify OKLCH solver matches palette/albedo.json
+        run: |
+          python3 -c '
+          import json
+          from pathlib import Path
+          import scripts.calibrate_oklch as cal
+          expected = cal.build_palette()
+          actual = json.loads(Path("palette/albedo.json").read_text(encoding="utf-8"))
+          assert expected == actual, "palette/albedo.json is out of sync with scripts/calibrate_oklch.py"
+          print("OK: palette/albedo.json matches calibrate_oklch.py")
+          '
+      - name: Verify WCAG/APCA contrast, OKLCH hue locks, TOML/JSON syntax & clean dist/
+        run: python3 scripts/build.py --check
