@@ -17,3 +17,27 @@ split = "#C5C0B3"
 
 ansi = ["#1B1C2B", "#A23343", "#1C6A24", "#886513", "#166E9D", "#59318F", "#147669", "#585B71"]
 brights = ["#696B7E", "#8B1C31", "#0E5519", "#705310", "#115A81", "#471A7B", "#116055", "#32354C"]
+
+[colors.tab_bar]
+background = "#E1DDD2"
+
+[colors.tab_bar.active_tab]
+bg_color = "#FBF8EF"
+fg_color = "#1B1C2B"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#EAE6DB"
+fg_color = "#585B71"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#F2EFE6"
+fg_color = "#1B1C2B"
+
+[colors.tab_bar.new_tab]
+bg_color = "#E1DDD2"
+fg_color = "#585B71"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#F2EFE6"
+fg_color = "#59318F"

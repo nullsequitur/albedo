@@ -41,7 +41,7 @@
         "tab_bar.background": "#0B0B14",
         "tab.inactive_background": "#11111C",
         "tab.active_background": "#171723",
-        "search.match_background": "#E5BC6C47",
+        "search.match_background": "#E5BC6C33",
         "panel.background": "#11111C",
         "panel.focused_border": "#A98AE1",
         "pane.focused_border": "#A98AE1",
@@ -102,6 +102,14 @@
         "hint.border": "#6A98E5",
         "modified": "#E2A25F",
         "modified.background": "#E2A25F29",
+        "accents": [
+          "#A98AE1",
+          "#61B5EB",
+          "#E5BC6C",
+          "#5EC9B7",
+          "#F49B87",
+          "#6A98E5"
+        ],
         "players": [
           {
             "cursor": "#C683C7",
@@ -163,7 +171,7 @@
             "color": "#6A98E5"
           },
           "link_uri": {
-            "color": "#61B5EB"
+            "color": "#6A98E5"
           },
           "number": {
             "color": "#E2A25F"
@@ -269,7 +277,7 @@
         "tab_bar.background": "#151520",
         "tab.inactive_background": "#1B1B29",
         "tab.active_background": "#222231",
-        "search.match_background": "#E9C27647",
+        "search.match_background": "#E9C27633",
         "panel.background": "#1B1B29",
         "panel.focused_border": "#AF92E5",
         "pane.focused_border": "#AF92E5",
@@ -330,6 +338,14 @@
         "hint.border": "#719DE6",
         "modified": "#E6A96A",
         "modified.background": "#E6A96A29",
+        "accents": [
+          "#AF92E5",
+          "#6DBBEE",
+          "#E9C276",
+          "#69CEBD",
+          "#F7A492",
+          "#719DE6"
+        ],
         "players": [
           {
             "cursor": "#CB8BCC",
@@ -391,7 +407,7 @@
             "color": "#719DE6"
           },
           "link_uri": {
-            "color": "#6DBBEE"
+            "color": "#719DE6"
           },
           "number": {
             "color": "#E6A96A"
@@ -497,7 +513,7 @@
         "tab_bar.background": "#E1DDD2",
         "tab.inactive_background": "#EAE6DB",
         "tab.active_background": "#FBF8EF",
-        "search.match_background": "#88651347",
+        "search.match_background": "#88651333",
         "panel.background": "#EAE6DB",
         "panel.focused_border": "#59318F",
         "pane.focused_border": "#59318F",
@@ -558,6 +574,14 @@
         "hint.border": "#194897",
         "modified": "#7B4B0D",
         "modified.background": "#7B4B0D26",
+        "accents": [
+          "#59318F",
+          "#166E9D",
+          "#886513",
+          "#147669",
+          "#8A2917",
+          "#194897"
+        ],
         "players": [
           {
             "cursor": "#8D3E90",
@@ -619,7 +643,7 @@
             "color": "#194897"
           },
           "link_uri": {
-            "color": "#166E9D"
+            "color": "#194897"
           },
           "number": {
             "color": "#7B4B0D"
@@ -725,7 +749,7 @@
         "tab_bar.background": "#E5E3DD",
         "tab.inactive_background": "#EDECE7",
         "tab.active_background": "#FEFDFA",
-        "search.match_background": "#8C681547",
+        "search.match_background": "#8C681533",
         "panel.background": "#EDECE7",
         "panel.focused_border": "#562E8B",
         "pane.focused_border": "#562E8B",
@@ -786,6 +810,14 @@
         "hint.border": "#154592",
         "modified": "#77480C",
         "modified.background": "#77480C26",
+        "accents": [
+          "#562E8B",
+          "#156A98",
+          "#8C6815",
+          "#137568",
+          "#852614",
+          "#154592"
+        ],
         "players": [
           {
             "cursor": "#893B8C",
@@ -847,7 +879,7 @@
             "color": "#154592"
           },
           "link_uri": {
-            "color": "#156A98"
+            "color": "#154592"
           },
           "number": {
             "color": "#77480C"

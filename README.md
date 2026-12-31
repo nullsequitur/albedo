@@ -60,67 +60,96 @@ All 15 ports are compiled deterministically from [`palette/albedo.json`](./palet
 
 #### Ghostty
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/ghostty/themes && cp "$tmp"/ghostty/albedo-* ~/.config/ghostty/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" ghostty
+  mkdir -p ~/.config/ghostty/themes
+  cp "$tmp"/ghostty/albedo-* ~/.config/ghostty/themes/
+)
 ```
-In `~/.config/ghostty/config`:
+In `~/.config/ghostty/config` (or on macOS, `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` if it exists, opened via `Cmd + ,`), then reload with `Cmd/Ctrl + Shift + ,`:
 ```ini
 theme = dark:albedo-umbra,light:albedo-antumbra
+# Or a single flavor: theme = albedo-umbra
 ```
 
 #### WezTerm
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/wezterm/colors && cp "$tmp"/wezterm/albedo-*.toml ~/.config/wezterm/colors/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" wezterm
+  mkdir -p ~/.config/wezterm/colors
+  cp "$tmp"/wezterm/albedo-*.toml ~/.config/wezterm/colors/
+)
 ```
-In `~/.config/wezterm/wezterm.lua`:
+In `~/.config/wezterm/wezterm.lua` (or `~/.wezterm.lua`; on Windows copy `albedo-*.toml` to `%USERPROFILE%\.config\wezterm\colors\`):
 ```lua
 config.color_scheme = "Albedo Umbra" -- Albedo Penumbra | Albedo Antumbra | Albedo Corona
 ```
 
 #### Alacritty (`>= 0.14`)
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/alacritty/themes && cp "$tmp"/alacritty/albedo-*.toml ~/.config/alacritty/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" alacritty
+  mkdir -p ~/.config/alacritty/themes
+  cp "$tmp"/alacritty/albedo-*.toml ~/.config/alacritty/themes/
+)
 ```
-In `~/.config/alacritty/alacritty.toml`:
+In `~/.config/alacritty/alacritty.toml` (merge into any existing `[general]` table; on Windows copy `albedo-*.toml` to `%APPDATA%\alacritty\themes\`):
 ```toml
 [general]
-import = ["~/.config/alacritty/themes/albedo-umbra.toml"]
+import = ["themes/albedo-umbra.toml"]
 ```
 
 #### Kitty
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/kitty/themes && cp "$tmp"/kitty/albedo-*.conf ~/.config/kitty/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" kitty
+  mkdir -p ~/.config/kitty/themes
+  cp "$tmp"/kitty/albedo-*.conf ~/.config/kitty/themes/
+)
 ```
-In `~/.config/kitty/kitty.conf`:
+Add to the **bottom** of `~/.config/kitty/kitty.conf` and reload (`Ctrl + Shift + F5` / `Cmd + Ctrl + ,`):
 ```conf
 include themes/albedo-umbra.conf
 ```
 
 #### tmux
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/tmux/themes && cp "$tmp"/tmux/albedo-*.conf ~/.config/tmux/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" tmux
+  mkdir -p ~/.config/tmux/themes
+  cp "$tmp"/tmux/albedo-*.conf ~/.config/tmux/themes/
+)
 ```
-In `~/.tmux.conf`:
+Near the bottom of your existing tmux config (`~/.config/tmux/tmux.conf` or `~/.tmux.conf` — avoid creating `~/.tmux.conf` if you already use the XDG path):
 ```tmux
+set -g default-terminal "tmux-256color"
+set -ag terminal-overrides ",*:RGB"
 source-file ~/.config/tmux/themes/albedo-umbra.conf
 ```
 
 #### Windows Terminal
-Extract `windows-terminal/albedo.json` from `albedo-ports.tar.gz`, paste the four entries from `"schemes"` into your Windows Terminal `settings.json`, and select a flavor under `"profiles.defaults"`:
+Install all four schemes automatically as a native Windows Terminal JSON Fragment Extension (no `settings.json` edits needed; works in Windows PowerShell 5.1 and PowerShell 7+):
+```powershell
+$dir = "$env:LOCALAPPDATA\Microsoft\Windows Terminal\Fragments\Albedo"
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+curl.exe -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-windows-terminal.json -o "$dir\albedo.json"
+```
+Restart Windows Terminal, open **Settings (`Ctrl + ,`) → Profiles → Defaults** (or a specific profile) **→ Appearance → Color scheme**, and select any **Albedo** flavor. For automatic Windows dark/light switching, you can optionally set this under `"profiles.defaults"` in `settings.json`:
 ```json
 "colorScheme": {
   "dark": "Albedo Umbra",
@@ -137,8 +166,10 @@ Extract `windows-terminal/albedo.json` from `albedo-ports.tar.gz`, paste the fou
   name = "albedo",
   lazy = false,
   priority = 1000,
-  config = function(plugin)
+  init = function(plugin)
     vim.opt.rtp:append(plugin.dir .. "/dist/nvim")
+  end,
+  config = function()
     require("albedo").setup({ transparent = false, italics = true })
     vim.cmd.colorscheme("albedo-umbra") -- albedo-penumbra | albedo-antumbra | albedo-corona
   end,
@@ -146,23 +177,37 @@ Extract `windows-terminal/albedo.json` from `albedo-ports.tar.gz`, paste the fou
 ```
 
 #### VS Code
+Linux / macOS:
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0
-cp -r "$tmp"/vscode/. ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-theme.vsix -o "$tmp/albedo-theme.vsix"
+  code --install-extension "$tmp/albedo-theme.vsix" --force
+)
 ```
-Reload VS Code and select **Albedo Umbra / Penumbra / Antumbra / Corona** under **Preferences > Theme > Color Theme**. (For VSCodium, replace `~/.vscode/extensions` with `~/.vscode-oss/extensions`.)
+Windows (PowerShell):
+```powershell
+$vsix = "$env:TEMP\albedo-theme.vsix"
+curl.exe -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-theme.vsix -o "$vsix"
+code --install-extension "$vsix" --force
+Remove-Item -Force "$vsix"
+```
+Select **Albedo Umbra / Penumbra / Antumbra / Corona** under **Preferences > Theme > Color Theme**. (For VSCodium or Cursor, replace `code` with `codium` or `cursor`.)
 
 #### Zed
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/zed/themes && cp "$tmp"/zed/albedo.json ~/.config/zed/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" zed
+  mkdir -p ~/.config/zed/themes
+  cp "$tmp"/zed/albedo.json ~/.config/zed/themes/
+)
 ```
-In `~/.config/zed/settings.json`:
+In `~/.config/zed/settings.json` (on Windows copy `albedo.json` to `%APPDATA%\Zed\themes\`):
 ```json
 {
   "theme": {
@@ -175,12 +220,16 @@ In `~/.config/zed/settings.json`:
 
 #### Helix
 ```bash
-tmp=$(mktemp -d)
-curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp"
-mkdir -p ~/.config/helix/themes && cp "$tmp"/helix/albedo_*.toml ~/.config/helix/themes/
-rm -rf "$tmp"
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C "$tmp" helix
+  mkdir -p ~/.config/helix/themes
+  cp "$tmp"/helix/albedo_*.toml ~/.config/helix/themes/
+)
 ```
-In `~/.config/helix/config.toml`:
+In `~/.config/helix/config.toml` (on Windows copy `albedo_*.toml` to `%APPDATA%\helix\themes\`), then run `:config-reload`:
 ```toml
 theme = "albedo_umbra" # albedo_penumbra | albedo_antumbra | albedo_corona
 ```
@@ -192,14 +241,14 @@ theme = "albedo_umbra" # albedo_penumbra | albedo_antumbra | albedo_corona
 mkdir -p ~/.local/share/albedo-themes
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C ~/.local/share/albedo-themes chrome
 ```
-Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and choose `~/.local/share/albedo-themes/chrome/albedo-umbra` (or `penumbra`, `antumbra`, `corona`). Works permanently in Chrome, Brave, Edge, Vivaldi, and Chromium with no Web Store required.
+Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and choose `~/.local/share/albedo-themes/chrome/albedo-umbra` (or `albedo-penumbra`, `albedo-antumbra`, `albedo-corona`). Keep that folder on disk (on macOS press `Cmd + Shift + .` in Finder to show `~/.local`). Works in Chrome, Brave, Edge, Vivaldi, and Chromium; note that Google Chrome Stable on Windows/macOS may show a Developer Mode startup notice while unpacked extensions are enabled.
 
 #### Firefox
 ```bash
 mkdir -p ~/.local/share/albedo-themes
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-ports.tar.gz | tar -xz -C ~/.local/share/albedo-themes firefox
 ```
-For quick testing, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `firefox/albedo-umbra/manifest.json`. Standard release Firefox only retains unsigned themes until restart; permanent installation requires signing via AMO (or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` set to `false`).
+For quick testing, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `~/.local/share/albedo-themes/firefox/albedo-umbra/manifest.json` (on macOS press `Cmd + Shift + .` to show `~/.local`). Standard release Firefox only retains unsigned themes until restart; permanent installation requires signing via AMO (or Firefox Developer Edition / Nightly with `xpinstall.signatures.required` set to `false`).
 
 ### Web and Notes
 
@@ -209,7 +258,7 @@ mkdir -p css
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo.css -o css/albedo.css
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/manifest.json -o css/albedo-manifest.json
 ```
-Link `css/albedo.css` in `<head>` and activate any flavor with `data-theme="albedo-umbra"` (`albedo-penumbra`, `albedo-antumbra`, `albedo-corona`) on `<html>`.
+Link `css/albedo.css` in `<head>` and activate any flavor with `data-theme="albedo-umbra"` (`albedo-penumbra`, `albedo-antumbra`, `albedo-corona`) on `<html>` (`:root` defaults to `albedo-umbra`).
 
 #### Shiki v3
 ```bash
@@ -217,15 +266,16 @@ mkdir -p themes
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-umbra.json -o themes/albedo-umbra.json
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-antumbra.json -o themes/albedo-antumbra.json
 ```
-Register the downloaded JSON themes with `createHighlighter({ themes: [umbra, antumbra] })`. Theme names match their IDs (`"albedo-umbra"`, `"albedo-penumbra"`, `"albedo-antumbra"`, `"albedo-corona"`).
+Register the downloaded JSON themes with `createHighlighter({ themes: [umbra, antumbra] })` (in Node 20.10+ ESM, import JSON with `import umbra from "./themes/albedo-umbra.json" with { type: "json" }`). Theme names match their IDs (`"albedo-umbra"`, `"albedo-penumbra"`, `"albedo-antumbra"`, `"albedo-corona"`).
 
 #### Obsidian
 ```bash
-mkdir -p "<vault>/.obsidian/snippets"
+VAULT="/path/to/your/vault"
+mkdir -p "$VAULT/.obsidian/snippets"
 curl -fsSL https://github.com/nullsequitur/albedo/releases/latest/download/albedo-obsidian.css \
-  -o "<vault>/.obsidian/snippets/albedo.css"
+  -o "$VAULT/.obsidian/snippets/albedo.css"
 ```
-Enable `albedo` under **Settings > Appearance > CSS snippets**. Alternate dark and light pairs are available as `albedo-obsidian-penumbra.css` (Penumbra + Antumbra), `albedo-obsidian-corona.css` (Umbra + Corona), and `albedo-obsidian-penumbra-corona.css` (Penumbra + Corona).
+In Obsidian, open **Settings > Appearance > CSS snippets** (click the folder icon there to open the hidden `.obsidian/snippets` folder directly on macOS/Windows), click the **Reload snippets** icon, and enable `albedo` (pairs best with Obsidian's **Default** theme). Alternate dark and light pairs are available as `albedo-obsidian-penumbra.css` (Penumbra + Antumbra), `albedo-obsidian-corona.css` (Umbra + Corona), and `albedo-obsidian-penumbra-corona.css` (Penumbra + Corona).
 
 ---
 

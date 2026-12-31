@@ -1,8 +1,14 @@
-/* nullsequitur/albedo v1.0.0 — Obsidian CSS Snippet (Penumbra + Antumbra) */
+/* nullsequitur/albedo v1.0.1 — Obsidian CSS Snippet (Penumbra + Antumbra) */
 
 /* Dark: Penumbra · Light: Antumbra */
 
 .theme-dark {
+  --accent-h: 261;
+  --accent-s: 61%;
+  --accent-l: 74%;
+  --color-accent: #AF92E5;
+  --color-accent-1: #AF92E5;
+  --color-accent-2: #A4AAF6;
   --background-primary: #222231;
   --background-primary-alt: #1B1B29;
   --background-secondary: #1B1B29;
@@ -10,11 +16,16 @@
   --background-modifier-border: #40405B;
   --background-modifier-hover: #333348;
   --background-modifier-form-field: #29293A;
+  --ribbon-background: #151520;
+  --titlebar-background: #151520;
   --tab-background-active: #222231;
+  --interactive-normal: #29293A;
+  --interactive-hover: #333348;
+  --caret-color: #CB8BCC;
   --text-normal: #EDEDF6;
   --text-muted: #9EA0BE;
   --text-faint: #8E90B0;
-  --text-selection: #413B59;
+  --text-selection: rgba(175, 146, 229, 0.24);
   --text-accent: #AF92E5;
   --text-accent-hover: #719DE6;
   --link-color: #719DE6;
@@ -54,6 +65,12 @@
 }
 
 .theme-light {
+  --accent-h: 266;
+  --accent-s: 49%;
+  --accent-l: 38%;
+  --color-accent: #59318F;
+  --color-accent-1: #59318F;
+  --color-accent-2: #4F4DAF;
   --background-primary: #FBF8EF;
   --background-primary-alt: #EAE6DB;
   --background-secondary: #EAE6DB;
@@ -61,11 +78,16 @@
   --background-modifier-border: #C5C0B3;
   --background-modifier-hover: #D5D1C5;
   --background-modifier-form-field: #F2EFE6;
+  --ribbon-background: #E1DDD2;
+  --titlebar-background: #E1DDD2;
   --tab-background-active: #FBF8EF;
+  --interactive-normal: #F2EFE6;
+  --interactive-hover: #D5D1C5;
+  --caret-color: #8D3E90;
   --text-normal: #1B1C2B;
   --text-muted: #585B71;
   --text-faint: #696B7E;
-  --text-selection: #E1D8E0;
+  --text-selection: rgba(89, 49, 143, 0.18);
   --text-accent: #59318F;
   --text-accent-hover: #194897;
   --link-color: #194897;
@@ -103,4 +125,3 @@
   --graph-node: #59318F;
   --graph-node-focused: #886513;
 }
-

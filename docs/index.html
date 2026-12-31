@@ -303,10 +303,14 @@
 
     .window-body {
       background: var(--albedo-base);
-      padding: 1rem 1.15rem;
       overflow-x: auto;
       white-space: pre;
       flex: 1;
+    }
+    .code-inner {
+      min-width: 100%;
+      width: max-content;
+      padding: 1rem 1.15rem;
     }
 
     .ln {
@@ -333,7 +337,8 @@
       color: var(--albedo-subtext0);
       display: flex;
       justify-content: space-between;
-      gap: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
     }
 
     .ansi-wrap {
@@ -349,6 +354,8 @@
       color: var(--albedo-subtext0);
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.75rem;
     }
     .ansi-grid {
       display: grid;
@@ -618,11 +625,14 @@
     }
     .step-block { display: flex; flex-direction: column; gap: 0.35rem; }
     .step-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--albedo-subtext0); }
-    .snippet-wrap {
+    .snippet-shell {
       position: relative;
       background: var(--albedo-surface0);
       border: 1px solid var(--albedo-surface2);
       border-radius: 8px;
+      overflow: hidden;
+    }
+    .snippet-wrap {
       padding: 0.85rem 4.2rem 0.85rem 1rem;
       font-family: var(--font-mono);
       font-size: 0.79rem;
@@ -697,17 +707,99 @@
 
     @media (max-width: 960px) {
       .flavor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .preview-grid { grid-template-columns: 1fr; }
+      .preview-grid { grid-template-columns: minmax(0, 1fr); }
       .neutral-ramp { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .neutral-cell { border-bottom: 1px solid var(--albedo-surface2); }
       .neutral-cell:nth-child(6) { border-right: none; }
       .neutral-cell:nth-child(n+7) { border-bottom: none; }
     }
+    @media (max-width: 720px) {
+      section[id] { scroll-margin-top: 6.75rem; }
+    }
     @media (max-width: 640px) {
-      .flavor-grid { grid-template-columns: 1fr; }
+      main {
+        padding: 1.65rem 1rem 2.5rem;
+        gap: 2.25rem;
+      }
+      .intro { gap: 1.2rem; }
+      .flavor-grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+      .flavor-card { padding: 0.78rem 0.9rem; gap: 0.35rem; }
+      .port-pane { padding: 0.9rem 0.85rem; }
+      .snippet-shell {
+        display: flex;
+        flex-direction: column;
+      }
+      .snippet-shell .copy-btn {
+        position: static;
+        order: -1;
+        align-self: flex-end;
+        margin: 0.45rem 0.5rem 0;
+        padding: 0.3rem 0.65rem;
+      }
+      .snippet-wrap {
+        padding: 0.55rem 0.8rem 0.8rem;
+        font-size: 0.75rem;
+        line-height: 1.58;
+      }
     }
     @media (max-width: 520px) {
       .hero-def .def-br { display: none; }
+      .neutral-ramp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .neutral-cell:nth-child(6) { border-right: 1px solid var(--albedo-surface1); }
+      .neutral-cell:nth-child(n+7) { border-bottom: 1px solid var(--albedo-surface2); }
+      .neutral-cell:nth-child(4n) { border-right: none; }
+      .neutral-cell:nth-child(n+9) { border-bottom: none; }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .swatch-info { padding: 0.42rem 0.52rem 0.48rem; }
+      .swatch-row { flex-direction: column; align-items: flex-start; gap: 0.08rem; }
+      .cat-bar .seg {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cat-bar .seg-btn { white-space: nowrap; flex-shrink: 0; }
+    }
+    @media (max-width: 480px) {
+      main {
+        padding: 1.35rem 0.75rem 2.25rem;
+        gap: 2rem;
+      }
+      .window {
+        margin-inline: -0.75rem;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        font-size: 0.6875rem;
+        line-height: 1.56;
+      }
+      .window-head { padding: 0.45rem 0.75rem; }
+      #lang-label { display: none; }
+      .code-inner { padding: 0.75rem 0.75rem; }
+      .ln { width: 1.8ch; margin-right: 0.45rem; }
+      .line-hl { margin: 0 -0.75rem; padding: 0 0.75rem; }
+      .window-foot, .ansi-wrap { padding-inline: 0.75rem; }
+      .ctrl-sep { display: none; }
+      .install-shell {
+        margin-inline: -0.75rem;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+      }
+      .port-pane { padding: 0.85rem 0.75rem; }
+      .install-foot { padding: 0.7rem 0.75rem; }
+      .toast {
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, 6px);
+        max-width: calc(100vw - 1.5rem);
+      }
+      .toast.show { transform: translate(-50%, 0); }
+    }
+    @media (pointer: coarse) {
+      .lang-tab { padding: 0.34rem 0.62rem; }
+      .port-tab { padding: 0.38rem 0.72rem; }
+      .mode-btn { padding: 0.38rem 0.76rem; }
+      .ansi-chip { height: 30px; }
     }
   </style>
 </head>
@@ -718,12 +810,15 @@
     <div class="nav-inner">
       <a class="brand" href="#overview" aria-label="Albedo home" data-albedo-wordmark="nav"></a>
 
+      <nav class="nav-sections" aria-label="Page sections">
+        <a data-sec="overview" aria-current="location" href="#overview">Overview</a>
+        <a data-sec="preview" href="#preview">Preview</a>
+        <a data-sec="palette" href="#palette">Palette</a>
+        <a data-sec="install" href="#install">Install</a>
+      </nav>
+
       <div class="nav-right">
-        <nav class="nav-links" aria-label="Primary">
-          <a data-sec="overview" aria-current="location" href="#overview">Overview</a>
-          <a data-sec="preview" class="nav-hide-sm" href="#preview">Preview</a>
-          <a data-sec="palette" class="nav-hide-sm" href="#palette">Palette</a>
-          <a data-sec="install" class="nav-hide-sm" href="#install">Install</a>
+        <nav class="nav-util" aria-label="Site links">
           <a href="./compare.html">Compare</a>
           <a href="https://github.com/nullsequitur/albedo" aria-label="GitHub repository">
             <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -886,29 +981,37 @@
               linkText: 'dist/ghostty/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/ghostty/themes && cp "$tmp"/ghostty/albedo-* ~/.config/ghostty/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" ghostty\n  mkdir -p ~/.config/ghostty/themes\n  cp "$tmp"/ghostty/albedo-* ~/.config/ghostty/themes/\n)'
                 },
                 {
-                  label: '2. Enable in ~/.config/ghostty/config',
-                  code: 'theme = dark:albedo-umbra,light:albedo-antumbra'
+                  label: '2. Enable in your Ghostty config and reload (Cmd/Ctrl + Shift + ,)',
+                  code: 'theme = dark:albedo-umbra,light:albedo-antumbra\n# Or a single flavor: theme = albedo-umbra'
+                },
+                {
+                  label: 'macOS config note',
+                  note: 'Ghostty reads custom themes from <code>~/.config/ghostty/themes</code> on both Linux and macOS. On macOS, if <code>~/Library/Application Support/com.mitchellh.ghostty/config.ghostty</code> (or <code>config</code>, opened by <code>Cmd + ,</code>) exists, it overrides <code>~/.config/ghostty/config</code> — add the <code>theme = ...</code> line there.'
                 }
               ]
             },
             {
               id: 'wezterm',
               label: 'WezTerm',
-              desc: 'TOML color schemes for all four flavors ready for ~/.config/wezterm/colors/.',
+              desc: 'TOML color schemes with full ANSI palettes and matching tab bar styling for all four flavors.',
               link: 'https://github.com/nullsequitur/albedo/tree/main/dist/wezterm',
               linkText: 'dist/wezterm/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/wezterm/colors && cp "$tmp"/wezterm/albedo-*.toml ~/.config/wezterm/colors/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" wezterm\n  mkdir -p ~/.config/wezterm/colors\n  cp "$tmp"/wezterm/albedo-*.toml ~/.config/wezterm/colors/\n)'
                 },
                 {
-                  label: '2. Enable in ~/.config/wezterm/wezterm.lua',
+                  label: '2. Enable in ~/.config/wezterm/wezterm.lua (or ~/.wezterm.lua)',
                   code: 'config.color_scheme = "Albedo Umbra" -- Albedo Penumbra | Albedo Antumbra | Albedo Corona'
+                },
+                {
+                  label: 'Windows note',
+                  note: 'On Windows, place the <code>albedo-*.toml</code> files in <code>%USERPROFILE%\\.config\\wezterm\\colors\\</code> and set <code>config.color_scheme</code> in <code>%USERPROFILE%\\.wezterm.lua</code>.'
                 }
               ]
             },
@@ -920,12 +1023,16 @@
               linkText: 'dist/alacritty/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/alacritty/themes && cp "$tmp"/alacritty/albedo-*.toml ~/.config/alacritty/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" alacritty\n  mkdir -p ~/.config/alacritty/themes\n  cp "$tmp"/alacritty/albedo-*.toml ~/.config/alacritty/themes/\n)'
                 },
                 {
-                  label: '2. Import in ~/.config/alacritty/alacritty.toml',
-                  code: '[general]\nimport = ["~/.config/alacritty/themes/albedo-umbra.toml"]'
+                  label: '2. Import in alacritty.toml (merge into any existing [general] table)',
+                  code: '[general]\nimport = ["themes/albedo-umbra.toml"]'
+                },
+                {
+                  label: 'Windows note',
+                  note: 'On Windows, copy <code>albedo-*.toml</code> into <code>%APPDATA%\\alacritty\\themes\\</code> — the same relative <code>import = ["themes/albedo-umbra.toml"]</code> works across Linux, macOS, and Windows.'
                 }
               ]
             },
@@ -937,12 +1044,16 @@
               linkText: 'dist/kitty/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/kitty/themes && cp "$tmp"/kitty/albedo-*.conf ~/.config/kitty/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" kitty\n  mkdir -p ~/.config/kitty/themes\n  cp "$tmp"/kitty/albedo-*.conf ~/.config/kitty/themes/\n)'
                 },
                 {
-                  label: '2. Include in ~/.config/kitty/kitty.conf',
+                  label: '2. Add to the bottom of ~/.config/kitty/kitty.conf and reload (Ctrl+Shift+F5 / Cmd+Ctrl+,)',
                   code: 'include themes/albedo-umbra.conf'
+                },
+                {
+                  label: 'Ordering note',
+                  note: 'Place <code>include</code> near the bottom of <code>kitty.conf</code> so earlier color lines do not override Albedo. On Kitty 0.38+, you can also symlink or copy flavors to <code>dark-theme.auto.conf</code> and <code>light-theme.auto.conf</code> for automatic OS switching.'
                 }
               ]
             },
@@ -954,28 +1065,36 @@
               linkText: 'dist/tmux/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/tmux/themes && cp "$tmp"/tmux/albedo-*.conf ~/.config/tmux/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" tmux\n  mkdir -p ~/.config/tmux/themes\n  cp "$tmp"/tmux/albedo-*.conf ~/.config/tmux/themes/\n)'
                 },
                 {
-                  label: '2. Source in ~/.tmux.conf',
-                  code: 'source-file ~/.config/tmux/themes/albedo-umbra.conf'
+                  label: '2. Enable truecolor and source near the bottom of your tmux config',
+                  code: 'set -g default-terminal "tmux-256color"\nset -ag terminal-overrides ",*:RGB"\nsource-file ~/.config/tmux/themes/albedo-umbra.conf'
+                },
+                {
+                  label: 'Config path & reload',
+                  note: 'Edit whichever config file you already use (<code>~/.config/tmux/tmux.conf</code> or <code>~/.tmux.conf</code> — creating <code>~/.tmux.conf</code> shadows the XDG config). Reload with <code>tmux source-file ~/.tmux.conf</code> (or your XDG path).'
                 }
               ]
             },
             {
               id: 'windows-terminal',
               label: 'Windows Terminal',
-              desc: 'Single JSON bundle with all four Albedo color schemes for Windows Terminal.',
+              desc: 'Native JSON Fragment Extension registering all four Albedo color schemes without editing settings.json.',
               link: 'https://github.com/nullsequitur/albedo/blob/main/dist/windows-terminal/albedo.json',
               linkText: 'dist/windows-terminal/albedo.json',
               steps: [
                 {
-                  label: '1. Download and extract schemes bundle (PowerShell)',
-                  code: '$tmp = Join-Path $env:TEMP "albedo-ports"\nNew-Item -ItemType Directory -Force -Path $tmp | Out-Null\ncurl.exe -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar.exe -xz -C $tmp windows-terminal/albedo.json\nGet-Content (Join-Path $tmp "windows-terminal/albedo.json")'
+                  label: '1. Install fragment automatically (Windows PowerShell or PowerShell 7+)',
+                  code: '$dir = "$env:LOCALAPPDATA\\Microsoft\\Windows Terminal\\Fragments\\Albedo"\nNew-Item -ItemType Directory -Force -Path $dir | Out-Null\ncurl.exe -fsSL ' + RELEASE_DL + '/albedo-windows-terminal.json -o "$dir\\albedo.json"'
                 },
                 {
-                  label: '2. Paste schemes into settings.json and select under profiles.defaults',
+                  label: '2. Select a flavor in Windows Terminal',
+                  note: 'Restart Windows Terminal, open <strong>Settings</strong> (<code>Ctrl + ,</code>) → <strong>Profiles</strong> → <strong>Defaults</strong> (or a specific profile) → <strong>Appearance</strong> → <strong>Color scheme</strong>, choose any <code>Albedo</code> flavor, and click <strong>Save</strong>.'
+                },
+                {
+                  label: 'Optional: automatic dark/light switching in settings.json (profiles.defaults)',
                   code: '"colorScheme": {\n  "dark": "Albedo Umbra",\n  "light": "Albedo Antumbra"\n}'
                 }
               ]
@@ -989,30 +1108,34 @@
             {
               id: 'nvim',
               label: 'Neovim',
-              desc: 'Full Neovim colorscheme with Treesitter, LSP semantic tokens, diagnostics, GitSigns, Telescope, and terminal ANSI colors.',
+              desc: 'Full Neovim colorscheme with Treesitter, LSP semantic tokens, diagnostics, GitSigns, Telescope, Blink/Cmp, and terminal ANSI colors.',
               link: 'https://github.com/nullsequitur/albedo/tree/main/dist/nvim',
               linkText: 'dist/nvim/',
               steps: [
                 {
-                  label: 'lazy.nvim plugin spec',
-                  code: '{\n  "nullsequitur/albedo",\n  name = "albedo",\n  lazy = false,\n  priority = 1000,\n  config = function(plugin)\n    vim.opt.rtp:append(plugin.dir .. "/dist/nvim")\n    require("albedo").setup({ transparent = false, italics = true })\n    vim.cmd.colorscheme("albedo-umbra") -- albedo-penumbra | albedo-antumbra | albedo-corona\n  end,\n}'
+                  label: 'lazy.nvim plugin spec (also compatible with LazyVim)',
+                  code: '{\n  "nullsequitur/albedo",\n  name = "albedo",\n  lazy = false,\n  priority = 1000,\n  init = function(plugin)\n    vim.opt.rtp:append(plugin.dir .. "/dist/nvim")\n  end,\n  config = function()\n    require("albedo").setup({ transparent = false, italics = true })\n    vim.cmd.colorscheme("albedo-umbra") -- albedo-penumbra | albedo-antumbra | albedo-corona\n  end,\n}'
                 }
               ]
             },
             {
               id: 'vscode',
               label: 'VS Code',
-              desc: 'Complete VS Code extension bundle with all four flavors, semantic tokens, UI chrome, and integrated terminal colors.',
+              desc: 'Packaged .vsix extension with all four flavors, semantic tokens, UI chrome, and integrated terminal colors.',
               link: 'https://github.com/nullsequitur/albedo/tree/main/dist/vscode',
               linkText: 'dist/vscode/',
               steps: [
                 {
-                  label: '1. Download and install extension folder',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0\ncp -r "$tmp"/vscode/. ~/.vscode/extensions/nullsequitur.albedo-theme-1.0.0/\nrm -rf "$tmp"'
+                  label: '1. Download and install .vsix (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-theme.vsix -o "$tmp/albedo-theme.vsix"\n  code --install-extension "$tmp/albedo-theme.vsix" --force\n)'
                 },
                 {
-                  label: '2. Activate in VS Code',
-                  note: 'Reload VS Code and choose <code>Albedo Umbra</code>, <code>Albedo Penumbra</code>, <code>Albedo Antumbra</code>, or <code>Albedo Corona</code> under Preferences, Theme, Color Theme. For VSCodium, install into <code>~/.vscode-oss/extensions</code>.'
+                  label: '1b. Windows (PowerShell)',
+                  code: '$vsix = "$env:TEMP\\albedo-theme.vsix"\ncurl.exe -fsSL ' + RELEASE_DL + '/albedo-theme.vsix -o "$vsix"\ncode --install-extension "$vsix" --force\nRemove-Item -Force "$vsix"'
+                },
+                {
+                  label: '2. Activate in VS Code / VSCodium / Cursor',
+                  note: 'Choose <code>Albedo Umbra</code>, <code>Albedo Penumbra</code>, <code>Albedo Antumbra</code>, or <code>Albedo Corona</code> under <strong>Preferences → Theme → Color Theme</strong>. For VSCodium or Cursor, replace <code>code</code> with <code>codium</code> or <code>cursor</code> (or install the downloaded <code>.vsix</code> via Extensions → <code>...</code> → <strong>Install from VSIX...</strong>).'
                 }
               ]
             },
@@ -1024,12 +1147,16 @@
               linkText: 'dist/zed/albedo.json',
               steps: [
                 {
-                  label: '1. Download and copy theme family',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/zed/themes && cp "$tmp"/zed/albedo.json ~/.config/zed/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install theme family (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" zed\n  mkdir -p ~/.config/zed/themes\n  cp "$tmp"/zed/albedo.json ~/.config/zed/themes/\n)'
                 },
                 {
-                  label: '2. Configure in ~/.config/zed/settings.json',
+                  label: '2. Configure in settings.json (or pick via Theme Selector)',
                   code: '{\n  "theme": {\n    "mode": "system",\n    "dark": "Albedo Umbra",\n    "light": "Albedo Antumbra"\n  }\n}'
+                },
+                {
+                  label: 'Windows note',
+                  note: 'On Windows, place <code>albedo.json</code> in <code>%APPDATA%\\Zed\\themes\\</code> and select it from the Theme Selector (<code>Ctrl + K Ctrl + T</code>).'
                 }
               ]
             },
@@ -1041,12 +1168,16 @@
               linkText: 'dist/helix/',
               steps: [
                 {
-                  label: '1. Download and copy themes',
-                  code: 'tmp=$(mktemp -d)\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp"\nmkdir -p ~/.config/helix/themes && cp "$tmp"/helix/albedo_*.toml ~/.config/helix/themes/\nrm -rf "$tmp"'
+                  label: '1. Download and install themes (Linux and macOS)',
+                  code: '(\n  set -e\n  tmp=$(mktemp -d)\n  trap \'rm -rf "$tmp"\' EXIT\n  curl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C "$tmp" helix\n  mkdir -p ~/.config/helix/themes\n  cp "$tmp"/helix/albedo_*.toml ~/.config/helix/themes/\n)'
                 },
                 {
-                  label: '2. Enable in ~/.config/helix/config.toml',
+                  label: '2. Enable in config.toml and run :config-reload',
                   code: 'theme = "albedo_umbra" # albedo_penumbra | albedo_antumbra | albedo_corona'
+                },
+                {
+                  label: 'Windows note',
+                  note: 'On Windows, place <code>albedo_*.toml</code> in <code>%APPDATA%\\helix\\themes\\</code> and set <code>theme</code> in <code>%APPDATA%\\helix\\config.toml</code>.'
                 }
               ]
             }
@@ -1064,12 +1195,12 @@
               linkText: 'dist/chrome/',
               steps: [
                 {
-                  label: '1. Download and unpack theme folders',
+                  label: '1. Download and unpack theme folders (keep this folder on disk)',
                   code: 'mkdir -p ~/.local/share/albedo-themes\ncurl -fsSL ' + RELEASE_DL + '/albedo-ports.tar.gz | tar -xz -C ~/.local/share/albedo-themes chrome'
                 },
                 {
                   label: '2. Load unpacked in chrome://extensions',
-                  note: 'Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select <code>~/.local/share/albedo-themes/chrome/albedo-umbra</code> (or <code>albedo-penumbra</code>, <code>albedo-antumbra</code>, <code>albedo-corona</code>). Persists across restarts with no Web Store needed.'
+                  note: 'Open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select <code>~/.local/share/albedo-themes/chrome/albedo-umbra</code> (or <code>albedo-penumbra</code>, <code>albedo-antumbra</code>, <code>albedo-corona</code>). Keep the folder on disk; on macOS press <code>Cmd + Shift + .</code> in Finder to view hidden <code>~/.local</code>. Note: Google Chrome Stable on Windows/macOS may show a Developer Mode startup notice while unpacked extensions are loaded.'
                 }
               ]
             },
@@ -1086,7 +1217,7 @@
                 },
                 {
                   label: '2. Load in Firefox',
-                  note: 'For quick testing, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong>, and select <code>~/.local/share/albedo-themes/firefox/albedo-umbra/manifest.json</code>. Standard release Firefox only keeps unsigned themes until restart; permanent installation requires signing via AMO (or Firefox Developer Edition / Nightly with <code>xpinstall.signatures.required</code> set to <code>false</code>).'
+                  note: 'For quick testing, open <code>about:debugging#/runtime/this-firefox</code>, click <strong>Load Temporary Add-on</strong>, and select <code>~/.local/share/albedo-themes/firefox/albedo-umbra/manifest.json</code> (on macOS press <code>Cmd + Shift + .</code> to show <code>~/.local</code>). Standard release Firefox only keeps unsigned themes until restart; permanent installation requires signing via AMO (or Firefox Developer Edition / Nightly with <code>xpinstall.signatures.required</code> set to <code>false</code>).'
                 }
               ]
             }
@@ -1108,7 +1239,7 @@
                   code: 'mkdir -p css\ncurl -fsSL ' + RELEASE_DL + '/albedo.css -o css/albedo.css\ncurl -fsSL ' + RELEASE_DL + '/manifest.json -o css/albedo-manifest.json'
                 },
                 {
-                  label: '2. Link stylesheet and choose a flavor on <html>',
+                  label: '2. Link stylesheet and choose a flavor on <html> (:root defaults to albedo-umbra)',
                   code: '<html lang="en" data-theme="albedo-umbra">\n  <head>\n    <link rel="stylesheet" href="./css/albedo.css" />\n  </head>\n</html>'
                 }
               ]
@@ -1125,8 +1256,8 @@
                   code: 'mkdir -p themes\ncurl -fsSL ' + RELEASE_DL + '/albedo-umbra.json -o themes/albedo-umbra.json\ncurl -fsSL ' + RELEASE_DL + '/albedo-antumbra.json -o themes/albedo-antumbra.json'
                 },
                 {
-                  label: '2. Register with createHighlighter',
-                  code: 'import { createHighlighter } from "shiki";\nimport umbra from "./themes/albedo-umbra.json";\nimport antumbra from "./themes/albedo-antumbra.json";\n\nconst highlighter = await createHighlighter({\n  themes: [umbra, antumbra],\n  langs: ["python", "typescript", "rust"]\n});'
+                  label: '2. Register with createHighlighter (Node 20.10+ / Vite / Astro / TS)',
+                  code: 'import { createHighlighter } from "shiki";\nimport umbra from "./themes/albedo-umbra.json" with { type: "json" };\nimport antumbra from "./themes/albedo-antumbra.json" with { type: "json" };\n\nconst highlighter = await createHighlighter({\n  themes: [umbra, antumbra],\n  langs: ["python", "typescript", "rust"]\n});'
                 }
               ]
             },
@@ -1138,12 +1269,12 @@
               linkText: 'dist/obsidian/',
               steps: [
                 {
-                  label: '1. Download into your vault snippets folder',
-                  code: 'mkdir -p "<vault>/.obsidian/snippets"\ncurl -fsSL ' + RELEASE_DL + '/albedo-obsidian.css -o "<vault>/.obsidian/snippets/albedo.css"'
+                  label: '1. Download into your vault snippets folder (set VAULT first)',
+                  code: 'VAULT="/path/to/your/vault"\nmkdir -p "$VAULT/.obsidian/snippets"\ncurl -fsSL ' + RELEASE_DL + '/albedo-obsidian.css -o "$VAULT/.obsidian/snippets/albedo.css"'
                 },
                 {
                   label: '2. Enable snippet in Obsidian',
-                  note: 'Enable <code>albedo</code> under Settings, Appearance, CSS snippets. Alternate dark and light pairs are available as <code>albedo-obsidian-penumbra.css</code>, <code>albedo-obsidian-corona.css</code>, and <code>albedo-obsidian-penumbra-corona.css</code>.'
+                  note: 'In Obsidian, open <strong>Settings → Appearance → CSS snippets</strong> (you can click the folder icon there to open the hidden <code>.obsidian/snippets</code> folder directly on macOS/Windows), click the <strong>Reload snippets</strong> icon, and toggle <code>albedo</code> on. Pairs best with Obsidian\'s <strong>Default</strong> theme. Alternate pairs: <code>albedo-obsidian-penumbra.css</code>, <code>albedo-obsidian-corona.css</code>, and <code>albedo-obsidian-penumbra-corona.css</code>.'
                 }
               ]
             }
@@ -1211,7 +1342,7 @@
       function renderCodePreview() {
         var langObj = Snippets.LANGUAGES.find(function (l) { return l.id === activeLang; }) || Snippets.LANGUAGES[0];
         document.getElementById('lang-label').textContent = langObj.label;
-        document.getElementById('code-body').innerHTML = Snippets.renderCode(activeLang, null);
+        document.getElementById('code-body').innerHTML = '<div class="code-inner">' + Snippets.renderCode(activeLang, null) + '</div>';
         document.querySelectorAll('#lang-tabs .lang-tab').forEach(function (btn) {
           var isSel = btn.getAttribute('data-lang') === activeLang;
           btn.classList.toggle('active', isSel);
@@ -1408,7 +1539,7 @@
           var escaped = s.code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           return '<div class="step-block">' +
             '<div class="step-label">' + s.label + '</div>' +
-            '<div class="snippet-wrap"><button type="button" class="copy-btn" aria-label="Copy ' + s.label.replace(/"/g, '&quot;') + '" data-step-idx="' + idx + '">Copy</button>' + escaped + '</div>' +
+            '<div class="snippet-shell"><div class="snippet-wrap">' + escaped + '</div><button type="button" class="copy-btn" aria-label="Copy ' + s.label.replace(/"/g, '&quot;') + '" data-step-idx="' + idx + '">Copy</button></div>' +
           '</div>';
         }).join('');
 
@@ -1507,20 +1638,22 @@
       });
 
       // Scroll-spy for topbar active section indicator
-      var navSecLinks = Array.from(document.querySelectorAll('.nav-links a[data-sec]'));
+      var navSecLinks = Array.from(document.querySelectorAll('.nav-sections a[data-sec]'));
       var trackedSections = ['overview', 'preview', 'palette', 'install']
         .map(function (id) { return document.getElementById(id); })
         .filter(Boolean);
 
       function updateActiveSection() {
         if (!trackedSections.length) return;
+        var hdr = document.querySelector('header');
+        var threshold = (hdr ? hdr.offsetHeight : 64) + 56;
         var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
         var currentId = trackedSections[0].id;
         if (atBottom) {
           currentId = trackedSections[trackedSections.length - 1].id;
         } else {
           for (var i = 0; i < trackedSections.length; i++) {
-            if (trackedSections[i].getBoundingClientRect().top <= 130) {
+            if (trackedSections[i].getBoundingClientRect().top <= threshold) {
               currentId = trackedSections[i].id;
             }
           }
@@ -1549,7 +1682,7 @@
       // Initial static rendering
       renderLangTabs();
       renderCodePreview();
-      document.getElementById('shell-body').innerHTML = Snippets.renderShell(null);
+      document.getElementById('shell-body').innerHTML = '<div class="code-inner">' + Snippets.renderShell(null) + '</div>';
       renderInstall(true);
       updateActiveSection();
 

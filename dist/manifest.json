@@ -1,6 +1,6 @@
 {
   "name": "albedo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Lampros Trifyllis (nullsequitur)",
   "license": "MIT",
   "repository": "https://github.com/nullsequitur/albedo",
@@ -463,7 +463,7 @@
       "files": {
         "css": "albedo.css",
         "shiki": "shiki/albedo-penumbra.json",
-        "obsidian": "obsidian/albedo.css",
+        "obsidian": "obsidian/albedo-penumbra.css",
         "ghostty": "ghostty/albedo-penumbra",
         "wezterm": "wezterm/albedo-penumbra.toml",
         "alacritty": "alacritty/albedo-penumbra.toml",
@@ -1165,7 +1165,7 @@
       "files": {
         "css": "albedo.css",
         "shiki": "shiki/albedo-corona.json",
-        "obsidian": "obsidian/albedo.css",
+        "obsidian": "obsidian/albedo-corona.css",
         "ghostty": "ghostty/albedo-corona",
         "wezterm": "wezterm/albedo-corona.toml",
         "alacritty": "alacritty/albedo-corona.toml",

@@ -17,6 +17,7 @@
 "namespace" = "teal"
 "operator" = "subtext0"
 "punctuation" = "subtext0"
+"punctuation.special" = "copper"
 "special" = "copper"
 "string" = "sage"
 "string.regexp" = "copper"
@@ -30,8 +31,10 @@
 
 "markup.heading" = { fg = "amethyst", modifiers = ["bold"] }
 "markup.bold" = { fg = "text", modifiers = ["bold"] }
-"markup.italic" = { fg = "subtext1", modifiers = ["italic"] }
+"markup.italic" = { fg = "maroon", modifiers = ["italic"] }
+"markup.link.text" = "indigo"
 "markup.link.url" = { fg = "indigo", underline = { style = "line" } }
+"markup.list" = "amethyst"
 "markup.quote" = { fg = "copper", modifiers = ["italic"] }
 "markup.raw" = "teal"
 

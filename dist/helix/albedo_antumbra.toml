@@ -17,6 +17,7 @@
 "namespace" = "teal"
 "operator" = "subtext0"
 "punctuation" = "subtext0"
+"punctuation.special" = "copper"
 "special" = "copper"
 "string" = "sage"
 "string.regexp" = "copper"
@@ -30,8 +31,10 @@
 
 "markup.heading" = { fg = "amethyst", modifiers = ["bold"] }
 "markup.bold" = { fg = "text", modifiers = ["bold"] }
-"markup.italic" = { fg = "subtext1", modifiers = ["italic"] }
+"markup.italic" = { fg = "maroon", modifiers = ["italic"] }
+"markup.link.text" = "indigo"
 "markup.link.url" = { fg = "indigo", underline = { style = "line" } }
+"markup.list" = "amethyst"
 "markup.quote" = { fg = "copper", modifiers = ["italic"] }
 "markup.raw" = "teal"
 
@@ -52,14 +55,14 @@
 "ui.text" = "text"
 "ui.text.focus" = { fg = "text", bg = "surface1", modifiers = ["bold"] }
 "ui.cursor" = { fg = "base", bg = "rose" }
-"ui.cursor.match" = { fg = "gold", bg = "surface1", modifiers = ["bold"] }
+"ui.cursor.match" = { fg = "amethyst", bg = "surface1", modifiers = ["bold"] }
 "ui.cursorline.primary" = { bg = "surface0" }
 "ui.linenr" = "overlay1"
 "ui.linenr.selected" = { fg = "indigo", modifiers = ["bold"] }
 "ui.selection" = { bg = "selection" }
 "ui.selection.primary" = { bg = "selection" }
 "ui.statusline" = { fg = "subtext1", bg = "bg0" }
-"ui.statusline.inactive" = { fg = "overlay1", bg = "bg0" }
+"ui.statusline.inactive" = { fg = "subtext0", bg = "bg0" }
 "ui.statusline.normal" = { fg = "accent_fg", bg = "amethyst", modifiers = ["bold"] }
 "ui.statusline.insert" = { fg = "accent_fg", bg = "sage", modifiers = ["bold"] }
 "ui.statusline.select" = { fg = "accent_fg", bg = "gold", modifiers = ["bold"] }

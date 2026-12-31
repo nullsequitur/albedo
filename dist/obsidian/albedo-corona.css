@@ -1,8 +1,14 @@
-/* nullsequitur/albedo v1.0.0 — Obsidian CSS Snippet (Umbra + Corona) */
+/* nullsequitur/albedo v1.0.1 — Obsidian CSS Snippet (Umbra + Corona) */
 
 /* Dark: Umbra · Light: Corona */
 
 .theme-dark {
+  --accent-h: 261;
+  --accent-s: 59%;
+  --accent-l: 71%;
+  --color-accent: #A98AE1;
+  --color-accent-1: #A98AE1;
+  --color-accent-2: #9CA1F4;
   --background-primary: #171723;
   --background-primary-alt: #11111C;
   --background-secondary: #11111C;
@@ -10,11 +16,16 @@
   --background-modifier-border: #33334B;
   --background-modifier-hover: #272739;
   --background-modifier-form-field: #1E1E2C;
+  --ribbon-background: #0B0B14;
+  --titlebar-background: #0B0B14;
   --tab-background-active: #171723;
+  --interactive-normal: #1E1E2C;
+  --interactive-hover: #272739;
+  --caret-color: #C683C7;
   --text-normal: #EBEBF5;
   --text-muted: #9597B6;
   --text-faint: #8284A6;
-  --text-selection: #37304D;
+  --text-selection: rgba(169, 138, 225, 0.24);
   --text-accent: #A98AE1;
   --text-accent-hover: #6A98E5;
   --link-color: #6A98E5;
@@ -54,6 +65,12 @@
 }
 
 .theme-light {
+  --accent-h: 266;
+  --accent-s: 50%;
+  --accent-l: 36%;
+  --color-accent: #562E8B;
+  --color-accent-1: #562E8B;
+  --color-accent-2: #4C4AAB;
   --background-primary: #FEFDFA;
   --background-primary-alt: #EDECE7;
   --background-secondary: #EDECE7;
@@ -61,11 +78,16 @@
   --background-modifier-border: #C8C5BD;
   --background-modifier-hover: #D9D7D0;
   --background-modifier-form-field: #F6F4F1;
+  --ribbon-background: #E5E3DD;
+  --titlebar-background: #E5E3DD;
   --tab-background-active: #FEFDFA;
+  --interactive-normal: #F6F4F1;
+  --interactive-hover: #D9D7D0;
+  --caret-color: #893B8C;
   --text-normal: #131420;
   --text-muted: #54576D;
   --text-faint: #6C6F84;
-  --text-selection: #E3DCE8;
+  --text-selection: rgba(86, 46, 139, 0.18);
   --text-accent: #562E8B;
   --text-accent-hover: #154592;
   --link-color: #154592;
@@ -103,4 +125,3 @@
   --graph-node: #562E8B;
   --graph-node-focused: #8C6815;
 }
-

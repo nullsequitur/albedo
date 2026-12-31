@@ -9,7 +9,6 @@ on:
       tag:
         description: "Release tag (e.g. v1.0.0)"
         required: true
-        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -19,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,7 +46,10 @@ jobs:
           cp dist/obsidian/albedo-penumbra.css release-assets/albedo-obsidian-penumbra.css
           cp dist/obsidian/albedo-corona.css release-assets/albedo-obsidian-corona.css
           cp dist/obsidian/albedo-penumbra-corona.css release-assets/albedo-obsidian-penumbra-corona.css
+          cp dist/windows-terminal/albedo.json release-assets/albedo-windows-terminal.json
+          python3 scripts/build.py --vsix release-assets/albedo-theme.vsix
           (cd dist && tar -czf ../release-assets/albedo-ports.tar.gz *)
+          (cd release-assets && sha256sum * > SHA256SUMS)
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

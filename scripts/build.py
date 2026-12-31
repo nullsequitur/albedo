@@ -16,11 +16,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import colorsys
 import json
 import re
 import sys
 import tomllib
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
@@ -395,7 +397,7 @@ def verify_docs_no_hardcoding(data: dict) -> None:
     hex_token_re = re.compile(r"#[0-9A-Fa-f]{6}\b")
     errors: list[str] = []
 
-    for fname in ("index.html", "compare.html", "shared.css", "shared.js", "snippets.js"):
+    for fname in ("index.html", "compare.html", "shared.css", "shared.js", "snippets.js", "theme-init.js"):
         p = DOCS_DIR / fname
         if not p.exists():
             errors.append(f"Missing docs/{fname}")
@@ -419,11 +421,15 @@ def verify_readme_sync(data: dict, audit: dict) -> None:
     readme = README_PATH.read_text(encoding="utf-8")
     errors: list[str] = []
 
-    if f"nullsequitur.albedo-theme-{data['version']}" not in readme:
-        errors.append(f"README.md missing VS Code extension version {data['version']}")
+    if "albedo-theme.vsix" not in readme:
+        errors.append("README.md missing VS Code VSIX asset reference (albedo-theme.vsix)")
+    if "albedo-windows-terminal.json" not in readme:
+        errors.append("README.md missing Windows Terminal fragment asset reference (albedo-windows-terminal.json)")
     index_html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
-    if f"nullsequitur.albedo-theme-{data['version']}" not in index_html:
-        errors.append(f"docs/index.html missing VS Code extension version {data['version']}")
+    if "albedo-theme.vsix" not in index_html:
+        errors.append("docs/index.html missing VS Code VSIX asset reference (albedo-theme.vsix)")
+    if "albedo-windows-terminal.json" not in index_html:
+        errors.append("docs/index.html missing Windows Terminal fragment asset reference (albedo-windows-terminal.json)")
     if not (DOCS_DIR / "og-image.png").exists():
         errors.append("Missing docs/og-image.png social preview card")
 
@@ -513,8 +519,8 @@ def emit_textmate_theme(fl: dict) -> dict:
     diff_del_bg = cm.hex_with_alpha(a["crimson"], t_alpha)
     diff_add_line = cm.hex_with_alpha(a["sage"], l_alpha)
     diff_del_line = cm.hex_with_alpha(a["crimson"], l_alpha)
-    find_bg = cm.hex_with_alpha(a["gold"], 0.32 if is_dark else 0.28)
-    find_hl_bg = cm.hex_with_alpha(a["gold"], 0.18 if is_dark else 0.16)
+    find_bg = cm.hex_with_alpha(a["gold"], 0.20)
+    find_hl_bg = cm.hex_with_alpha(a["gold"], 0.12)
     word_hl = cm.hex_with_alpha(a["indigo"], 0.20 if is_dark else 0.16)
     sel_hl = cm.hex_with_alpha(a["amethyst"], 0.18 if is_dark else 0.14)
 
@@ -542,6 +548,7 @@ def emit_textmate_theme(fl: dict) -> dict:
             "editor.wordHighlightStrongBackground": sel_hl,
             "editor.lineHighlightBackground": n["surface0"],
             "editor.findMatchBackground": find_bg,
+            "editor.findMatchBorder": a["gold"],
             "editor.findMatchHighlightBackground": find_hl_bg,
             "editorBracketMatch.background": sel_hl,
             "editorBracketMatch.border": a["gold"],
@@ -611,7 +618,7 @@ def emit_textmate_theme(fl: dict) -> dict:
             "list.highlightForeground": a["amethyst"],
             "activityBar.background": n["bg0"],
             "activityBar.foreground": a["amethyst"],
-            "activityBar.inactiveForeground": n["overlay1"],
+            "activityBar.inactiveForeground": n["overlay1"] if is_dark else n["subtext0"],
             "activityBarBadge.background": a["amethyst"],
             "activityBarBadge.foreground": fl["accentFg"],
             "badge.background": a["amethyst"],
@@ -627,7 +634,7 @@ def emit_textmate_theme(fl: dict) -> dict:
             "titleBar.activeBackground": n["bg0"],
             "titleBar.activeForeground": n["text"],
             "titleBar.inactiveBackground": n["bg0"],
-            "titleBar.inactiveForeground": n["overlay2"],
+            "titleBar.inactiveForeground": n["overlay2"] if is_dark else n["subtext0"],
             "button.background": a["amethyst"],
             "button.foreground": fl["accentFg"],
             "button.secondaryBackground": n["surface1"],
@@ -678,11 +685,16 @@ def emit_textmate_theme(fl: dict) -> dict:
             "class": a["teal"],
             "interface": a["teal"],
             "enum": a["teal"],
+            "struct": a["teal"],
+            "typeParameter": a["teal"],
+            "enumMember": a["amber"],
             "namespace": a["teal"],
             "macro": a["violet"],
             "decorator": a["violet"],
             "property": a["sapphire"],
             "parameter": {"foreground": a["maroon"], "italic": True},
+            "selfKeyword": {"foreground": a["rose"], "italic": True},
+            "selfParameter": {"foreground": a["rose"], "italic": True},
             "variable": n["text"],
             "variable.defaultLibrary": {"foreground": a["rose"], "italic": True},
             "variable.readonly": a["amber"],
@@ -704,7 +716,7 @@ def emit_textmate_theme(fl: dict) -> dict:
                     "storage.modifier",
                     "keyword.control",
                     "keyword.operator.new",
-                    "keyword.operator.logical",
+                    "keyword.operator.logical.python",
                     "keyword.operator.expression",
                     "keyword.operator.wordlike",
                 ],
@@ -754,7 +766,7 @@ def emit_textmate_theme(fl: dict) -> dict:
                     "support.function.macro",
                     "keyword.control.directive",
                     "meta.preprocessor",
-                    "meta.attribute",
+                    "meta.attribute.rust",
                     "storage.modifier.lifetime.rust",
                     "entity.name.type.lifetime.rust",
                 ],
@@ -810,6 +822,8 @@ def emit_textmate_theme(fl: dict) -> dict:
                 "scope": [
                     "support.type.property-name.json",
                     "variable.other.property",
+                    "meta.attribute.python",
+                    "meta.object-literal.key",
                     "entity.other.attribute-name",
                 ],
                 "settings": {"foreground": a["sapphire"]},
@@ -827,7 +841,7 @@ def emit_textmate_theme(fl: dict) -> dict:
             {
                 "name": "Markdown Italic",
                 "scope": ["markup.italic"],
-                "settings": {"foreground": n["subtext1"], "fontStyle": "italic"},
+                "settings": {"foreground": a["maroon"], "fontStyle": "italic"},
             },
             {
                 "name": "Markdown Inline Code",
@@ -884,6 +898,9 @@ def emit_ghostty(fl: dict) -> str:
     a = fl["accents"]
     ansi = ansi_palette(fl)
     sel = selection_bg(fl)
+    is_dark = fl["mode"] == "dark"
+    match_fg = "gold" if is_dark else "amethyst"
+    inactive_fg = "overlay1" if is_dark else "subtext0"
     lines = [
         f"# nullsequitur/albedo — {fl['label']} ({fl['mode']})",
         f"background = {n['base']}",
@@ -924,6 +941,30 @@ split = "{n['surface2']}"
 
 ansi = {json.dumps(ansi[:8])}
 brights = {json.dumps(ansi[8:])}
+
+[colors.tab_bar]
+background = "{n['bg0']}"
+
+[colors.tab_bar.active_tab]
+bg_color = "{n['base']}"
+fg_color = "{n['text']}"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "{n['bg1']}"
+fg_color = "{n['subtext0']}"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "{n['surface0']}"
+fg_color = "{n['text']}"
+
+[colors.tab_bar.new_tab]
+bg_color = "{n['bg0']}"
+fg_color = "{n['subtext0']}"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "{n['surface0']}"
+fg_color = "{a['amethyst']}"
 """
 
 
@@ -972,6 +1013,9 @@ def emit_kitty(fl: dict) -> str:
     a = fl["accents"]
     ansi = ansi_palette(fl)
     sel = selection_bg(fl)
+    is_dark = fl["mode"] == "dark"
+    match_fg = "gold" if is_dark else "amethyst"
+    inactive_fg = "overlay1" if is_dark else "subtext0"
     lines = [
         f"# nullsequitur/albedo — {fl['label']} ({fl['mode']})",
         f"foreground {n['text']}",
@@ -1059,7 +1103,6 @@ def emit_zed_theme(data: dict) -> dict:
         n = fl["neutrals"]
         a = fl["accents"]
         ansi = ansi_palette(fl)
-        sel = selection_bg(fl)
         is_dark = fl["mode"] == "dark"
         t_alpha, _, _ = diff_alphas(is_dark)
 
@@ -1101,7 +1144,7 @@ def emit_zed_theme(data: dict) -> dict:
                 "tab_bar.background": n["bg0"],
                 "tab.inactive_background": n["bg1"],
                 "tab.active_background": n["base"],
-                "search.match_background": cm.hex_with_alpha(a["gold"], 0.28),
+                "search.match_background": cm.hex_with_alpha(a["gold"], 0.20),
                 "panel.background": n["bg1"],
                 "panel.focused_border": a["amethyst"],
                 "pane.focused_border": a["amethyst"],
@@ -1162,6 +1205,14 @@ def emit_zed_theme(data: dict) -> dict:
                 "hint.border": a["indigo"],
                 "modified": a["amber"],
                 "modified.background": cm.hex_with_alpha(a["amber"], t_alpha),
+                "accents": [
+                    a["amethyst"],
+                    a["sapphire"],
+                    a["gold"],
+                    a["teal"],
+                    a["coral"],
+                    a["indigo"],
+                ],
                 "players": [
                     {
                         "cursor": a["rose"],
@@ -1186,7 +1237,7 @@ def emit_zed_theme(data: dict) -> dict:
                     "keyword": {"color": a["amethyst"]},
                     "label": {"color": a["violet"]},
                     "link_text": {"color": a["indigo"]},
-                    "link_uri": {"color": a["sapphire"]},
+                    "link_uri": {"color": a["indigo"]},
                     "number": {"color": a["amber"]},
                     "operator": {"color": n["subtext0"]},
                     "preproc": {"color": a["violet"]},
@@ -1223,6 +1274,9 @@ def emit_helix(fl: dict) -> str:
     n = fl["neutrals"]
     a = fl["accents"]
     sel = selection_bg(fl)
+    is_dark = fl["mode"] == "dark"
+    match_fg = "gold" if is_dark else "amethyst"
+    inactive_fg = "overlay1" if is_dark else "subtext0"
     lines = [
         f"# nullsequitur/albedo — {fl['label']} ({fl['mode']})",
         "",
@@ -1243,6 +1297,7 @@ def emit_helix(fl: dict) -> str:
         '"namespace" = "teal"',
         '"operator" = "subtext0"',
         '"punctuation" = "subtext0"',
+        '"punctuation.special" = "copper"',
         '"special" = "copper"',
         '"string" = "sage"',
         '"string.regexp" = "copper"',
@@ -1256,8 +1311,10 @@ def emit_helix(fl: dict) -> str:
         "",
         '"markup.heading" = { fg = "amethyst", modifiers = ["bold"] }',
         '"markup.bold" = { fg = "text", modifiers = ["bold"] }',
-        '"markup.italic" = { fg = "subtext1", modifiers = ["italic"] }',
+        '"markup.italic" = { fg = "maroon", modifiers = ["italic"] }',
+        '"markup.link.text" = "indigo"',
         '"markup.link.url" = { fg = "indigo", underline = { style = "line" } }',
+        '"markup.list" = "amethyst"',
         '"markup.quote" = { fg = "copper", modifiers = ["italic"] }',
         '"markup.raw" = "teal"',
         "",
@@ -1278,14 +1335,14 @@ def emit_helix(fl: dict) -> str:
         '"ui.text" = "text"',
         '"ui.text.focus" = { fg = "text", bg = "surface1", modifiers = ["bold"] }',
         '"ui.cursor" = { fg = "base", bg = "rose" }',
-        '"ui.cursor.match" = { fg = "gold", bg = "surface1", modifiers = ["bold"] }',
+        f'"ui.cursor.match" = {{ fg = "{match_fg}", bg = "surface1", modifiers = ["bold"] }}',
         '"ui.cursorline.primary" = { bg = "surface0" }',
         '"ui.linenr" = "overlay1"',
         '"ui.linenr.selected" = { fg = "indigo", modifiers = ["bold"] }',
         '"ui.selection" = { bg = "selection" }',
         '"ui.selection.primary" = { bg = "selection" }',
         '"ui.statusline" = { fg = "subtext1", bg = "bg0" }',
-        '"ui.statusline.inactive" = { fg = "overlay1", bg = "bg0" }',
+        f'"ui.statusline.inactive" = {{ fg = "{inactive_fg}", bg = "bg0" }}',
         '"ui.statusline.normal" = { fg = "accent_fg", bg = "amethyst", modifiers = ["bold"] }',
         '"ui.statusline.insert" = { fg = "accent_fg", bg = "sage", modifiers = ["bold"] }',
         '"ui.statusline.select" = { fg = "accent_fg", bg = "gold", modifiers = ["bold"] }',
@@ -1348,7 +1405,7 @@ def emit_firefox_theme(fl: dict, slug: str, version: str) -> dict:
         "browser_specific_settings": {
             "gecko": {
                 "id": f"albedo-{slug}@nullsequitur.com",
-                "strict_min_version": "60.0",
+                "strict_min_version": "70.0",
             }
         },
         "theme": {
@@ -1356,6 +1413,7 @@ def emit_firefox_theme(fl: dict, slug: str, version: str) -> dict:
                 "frame": n["bg0"],
                 "frame_inactive": n["bg1"],
                 "toolbar": n["base"],
+                "toolbar_text": n["subtext1"],
                 "tab_text": n["text"],
                 "tab_background_text": n["subtext0"],
                 "tab_line": a["amethyst"],
@@ -1382,6 +1440,7 @@ def emit_firefox_theme(fl: dict, slug: str, version: str) -> dict:
                 "sidebar_highlight": n["surface1"],
                 "sidebar_highlight_text": n["text"],
                 "ntp_background": n["base"],
+                "ntp_card_background": n["surface0"],
                 "ntp_text": n["text"],
             }
         },
@@ -1476,7 +1535,7 @@ function M.load(flavor)
     EndOfBuffer = {{ fg = c.surface1 }},
     Visual = {{ bg = c.selection }},
     VisualNOS = {{ bg = c.surface1 }},
-    MatchParen = {{ fg = c.gold, bg = c.surface1, bold = true }},
+    MatchParen = {{ fg = (c.mode == "dark" and c.gold or c.amethyst), bg = c.surface1, bold = true }},
     Search = {{ fg = c.accent_fg, bg = c.gold }},
     CurSearch = {{ fg = c.accent_fg, bg = c.amethyst, bold = true }},
     IncSearch = {{ fg = c.accent_fg, bg = c.amethyst }},
@@ -1492,7 +1551,7 @@ function M.load(flavor)
     WinBar = {{ fg = c.subtext1, bg = bg }},
     WinBarNC = {{ fg = c.overlay1, bg = bg }},
     StatusLine = {{ fg = c.subtext1, bg = c.bg0 }},
-    StatusLineNC = {{ fg = c.overlay1, bg = c.bg0 }},
+    StatusLineNC = {{ fg = (c.mode == "dark" and c.overlay1 or c.subtext0), bg = c.bg0 }},
     TabLine = {{ fg = c.subtext0, bg = c.bg1 }},
     TabLineSel = {{ fg = c.text, bg = c.base, bold = true }},
     TabLineFill = {{ bg = c.bg0 }},
@@ -1516,9 +1575,11 @@ function M.load(flavor)
     Repeat = {{ fg = c.amethyst }},
     Exception = {{ fg = c.amethyst }},
     Operator = {{ fg = c.subtext0 }},
+    Delimiter = {{ fg = c.subtext0 }},
     Function = {{ fg = c.gold }},
     Type = {{ fg = c.teal }},
     String = {{ fg = c.sage }},
+    Character = {{ fg = c.sage }},
     Number = {{ fg = c.amber }},
     Boolean = {{ fg = c.amber }},
     Constant = {{ fg = c.amber }},
@@ -1552,20 +1613,26 @@ function M.load(flavor)
     ["@type.builtin"] = {{ fg = c.teal }},
     ["@type.exception"] = {{ fg = c.crimson }},
     ["@string"] = {{ fg = c.sage }},
+    ["@character"] = {{ fg = c.sage }},
     ["@string.escape"] = {{ fg = c.copper }},
     ["@string.regexp"] = {{ fg = c.copper }},
+    ["@string.special.url"] = {{ fg = c.indigo, underline = true }},
     ["@number"] = {{ fg = c.amber }},
     ["@boolean"] = {{ fg = c.amber }},
     ["@constant"] = {{ fg = c.amber }},
     ["@constant.builtin"] = {{ fg = c.amber }},
     ["@variable"] = {{ fg = c.text }},
+    ["@variable.member"] = {{ fg = c.sapphire }},
     ["@variable.parameter"] = {{ fg = c.maroon, italic = italic }},
     ["@variable.builtin"] = {{ fg = c.rose, italic = italic }},
     ["@attribute"] = {{ fg = c.violet }},
+    ["@label"] = {{ fg = c.violet }},
     ["@property"] = {{ fg = c.sapphire }},
     ["@tag"] = {{ fg = c.amethyst }},
     ["@tag.attribute"] = {{ fg = c.sapphire }},
+    ["@tag.delimiter"] = {{ fg = c.subtext0 }},
     ["@markup.heading"] = {{ fg = c.amethyst, bold = true }},
+    ["@markup.italic"] = {{ fg = c.maroon, italic = italic }},
     ["@markup.link"] = {{ fg = c.indigo, underline = true }},
     ["@markup.quote"] = {{ fg = c.copper, italic = italic }},
     ["@markup.raw"] = {{ fg = c.teal }},
@@ -1617,11 +1684,13 @@ function M.load(flavor)
     GitSignsDelete = {{ fg = c.crimson }},
 
     -- Common Plugins (Telescope, Completion, WhichKey, NeoTree, Indent)
+    TelescopeNormal = {{ fg = c.text, bg = c.bg1 }},
+    TelescopePromptNormal = {{ fg = c.text, bg = c.bg1 }},
     TelescopeBorder = {{ fg = c.surface2, bg = c.bg1 }},
     TelescopePromptBorder = {{ fg = c.amethyst, bg = c.bg1 }},
     TelescopeTitle = {{ fg = c.amethyst, bold = true }},
     TelescopeSelection = {{ fg = c.text, bg = c.surface1, bold = true }},
-    TelescopeMatching = {{ fg = c.gold, bold = true }},
+    TelescopeMatching = {{ fg = (c.mode == "dark" and c.gold or c.amethyst), bold = true }},
     CmpItemAbbrMatch = {{ fg = c.amethyst, bold = true }},
     CmpItemAbbrMatchFuzzy = {{ fg = c.amethyst }},
     CmpItemKindFunction = {{ fg = c.gold }},
@@ -1629,12 +1698,21 @@ function M.load(flavor)
     CmpItemKindKeyword = {{ fg = c.amethyst }},
     CmpItemKindVariable = {{ fg = c.text }},
     CmpItemKindClass = {{ fg = c.teal }},
+    BlinkCmpMenu = {{ fg = c.subtext1, bg = c.bg1 }},
+    BlinkCmpMenuBorder = {{ fg = c.surface2, bg = c.bg1 }},
     BlinkCmpMenuSelection = {{ fg = c.text, bg = c.surface1, bold = true }},
+    BlinkCmpLabelMatch = {{ fg = c.amethyst, bold = true }},
+    BlinkCmpDoc = {{ fg = c.subtext1, bg = c.bg1 }},
     WhichKey = {{ fg = c.amethyst, bold = true }},
     WhichKeyGroup = {{ fg = c.sapphire }},
     WhichKeyDesc = {{ fg = c.subtext1 }},
+    NeoTreeNormal = {{ fg = c.subtext1, bg = c.bg1 }},
+    NeoTreeNormalNC = {{ fg = c.subtext1, bg = c.bg1 }},
     NeoTreeDirectoryName = {{ fg = c.sapphire }},
     NeoTreeDirectoryIcon = {{ fg = c.amethyst }},
+    NeoTreeGitAdded = {{ fg = c.sage }},
+    NeoTreeGitModified = {{ fg = c.amber }},
+    NeoTreeGitDeleted = {{ fg = c.crimson }},
     IblIndent = {{ fg = c.surface1 }},
     IblScope = {{ fg = c.overlay0 }},
   }}
@@ -1656,8 +1734,17 @@ def emit_obsidian_snippet(version: str, title: str, dark_fl: dict, light_fl: dic
     def block(selector: str, fl: dict) -> str:
         n = fl["neutrals"]
         ac = fl["accents"]
-        sel_bg = selection_bg(fl)
+        is_dark = fl["mode"] == "dark"
+        sel_rgba = cm.hex_to_rgba(ac["amethyst"], 0.24 if is_dark else 0.18)
+        r, g, b = [c / 255.0 for c in cm.hex_to_rgb(ac["amethyst"])]
+        h, l, s = colorsys.rgb_to_hls(r, g, b)
         return f"""{selector} {{
+  --accent-h: {round(h * 360)};
+  --accent-s: {round(s * 100)}%;
+  --accent-l: {round(l * 100)}%;
+  --color-accent: {ac['amethyst']};
+  --color-accent-1: {ac['amethyst']};
+  --color-accent-2: {ac['violet']};
   --background-primary: {n['base']};
   --background-primary-alt: {n['bg1']};
   --background-secondary: {n['bg1']};
@@ -1665,11 +1752,16 @@ def emit_obsidian_snippet(version: str, title: str, dark_fl: dict, light_fl: dic
   --background-modifier-border: {n['surface2']};
   --background-modifier-hover: {n['surface1']};
   --background-modifier-form-field: {n['surface0']};
+  --ribbon-background: {n['bg0']};
+  --titlebar-background: {n['bg0']};
   --tab-background-active: {n['base']};
+  --interactive-normal: {n['surface0']};
+  --interactive-hover: {n['surface1']};
+  --caret-color: {ac['rose']};
   --text-normal: {n['text']};
   --text-muted: {n['subtext0']};
   --text-faint: {n['overlay2']};
-  --text-selection: {sel_bg};
+  --text-selection: {sel_rgba};
   --text-accent: {ac['amethyst']};
   --text-accent-hover: {ac['indigo']};
   --link-color: {ac['indigo']};
@@ -1713,8 +1805,7 @@ def emit_obsidian_snippet(version: str, title: str, dark_fl: dict, light_fl: dic
         f"/* Dark: {dark_fl['label']} · Light: {light_fl['label']} */",
         block(".theme-dark", dark_fl),
         block(".theme-light", light_fl),
-        "",
-    ])
+    ]) + "\n"
 
 
 def emit_vscode_pkg(data: dict) -> dict:
@@ -1742,6 +1833,12 @@ def emit_vscode_pkg(data: dict) -> dict:
 
 
 def emit_manifest(data: dict, audit: dict) -> dict:
+    obsidian_by_slug = {
+        "umbra": "obsidian/albedo.css",
+        "penumbra": "obsidian/albedo-penumbra.css",
+        "antumbra": "obsidian/albedo.css",
+        "corona": "obsidian/albedo-corona.css",
+    }
     flavors = []
     for slug, fl in data["flavors"].items():
         n = fl["neutrals"]
@@ -1772,7 +1869,7 @@ def emit_manifest(data: dict, audit: dict) -> dict:
                 "files": {
                     "css": "albedo.css",
                     "shiki": f"shiki/{fl['id']}.json",
-                    "obsidian": "obsidian/albedo.css",
+                    "obsidian": obsidian_by_slug[slug],
                     "ghostty": f"ghostty/{fl['id']}",
                     "wezterm": f"wezterm/{fl['id']}.toml",
                     "alacritty": f"alacritty/{fl['id']}.toml",
@@ -1937,9 +2034,88 @@ def validate_syntax(outputs: dict[Path, str]) -> None:
                         raise ValueError(f"Invalid tmux conf line in {path}: {ln}")
 
 
+def build_vsix(data: dict, outputs: dict[Path, str], dest: Path) -> None:
+    """Package dist/vscode/ into a deterministic OPC-compliant .vsix archive (stdlib only)."""
+    pkg = emit_vscode_pkg(data)
+    content_types = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
+        '  <Default Extension=".json" ContentType="application/json"/>\n'
+        '  <Default Extension=".md" ContentType="text/markdown"/>\n'
+        '  <Default Extension=".txt" ContentType="text/plain"/>\n'
+        '  <Default Extension=".vsixmanifest" ContentType="text/xml"/>\n'
+        '</Types>\n'
+    )
+    vsix_manifest = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">\n'
+        '  <Metadata>\n'
+        f'    <Identity Language="en-US" Id="{xml_escape(pkg["name"])}" Version="{xml_escape(pkg["version"])}" Publisher="{xml_escape(pkg["publisher"])}"/>\n'
+        f'    <DisplayName>{xml_escape(pkg["displayName"])}</DisplayName>\n'
+        f'    <Description xml:space="preserve">{xml_escape(pkg["description"])}</Description>\n'
+        '    <Tags>color-theme,theme,dark,light,albedo,oklch</Tags>\n'
+        '    <Categories>Themes</Categories>\n'
+        '    <GalleryFlags>Public</GalleryFlags>\n'
+        '    <Properties>\n'
+        f'      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="{xml_escape(pkg["engines"]["vscode"])}"/>\n'
+        '      <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value=""/>\n'
+        '      <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value=""/>\n'
+        '      <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui"/>\n'
+        f'      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="{xml_escape(data["repository"])}"/>\n'
+        f'      <Property Id="Microsoft.VisualStudio.Services.Links.Repository" Value="{xml_escape(data["repository"])}"/>\n'
+        '    </Properties>\n'
+        '    <License>extension/LICENSE.txt</License>\n'
+        '  </Metadata>\n'
+        '  <Installation>\n'
+        '    <InstallationTarget Id="Microsoft.VisualStudio.Code"/>\n'
+        '  </Installation>\n'
+        '  <Dependencies/>\n'
+        '  <Assets>\n'
+        '    <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>\n'
+        '    <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>\n'
+        '    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true"/>\n'
+        '  </Assets>\n'
+        '</PackageManifest>\n'
+    )
+    ET.fromstring(content_types)
+    ET.fromstring(vsix_manifest)
+
+    ext_readme = (
+        f"# Albedo Color Theme (v{pkg['version']})\n\n"
+        f"{pkg['description']}\n\n"
+        "Includes four OKLCH-calibrated flavors:\n"
+        "- **Albedo Umbra** (Deep Dark)\n"
+        "- **Albedo Penumbra** (Lifted Dark)\n"
+        "- **Albedo Antumbra** (Warm Light)\n"
+        "- **Albedo Corona** (Bright Light)\n\n"
+        f"Source: {data['repository']}\n"
+    )
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+
+    entries: list[tuple[str, bytes]] = [
+        ("[Content_Types].xml", content_types.encode("utf-8")),
+        ("extension.vsixmanifest", vsix_manifest.encode("utf-8")),
+        ("extension/LICENSE.txt", license_text.encode("utf-8")),
+        ("extension/README.md", ext_readme.encode("utf-8")),
+        ("extension/package.json", outputs[DIST_DIR / "vscode" / "package.json"].encode("utf-8")),
+    ]
+    for path in sorted(p for p in outputs if p.is_relative_to(DIST_DIR / "vscode" / "themes")):
+        rel = path.relative_to(DIST_DIR / "vscode").as_posix()
+        entries.append((f"extension/{rel}", outputs[path].encode("utf-8")))
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for arcname, payload in entries:
+            zi = zipfile.ZipInfo(arcname, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            zf.writestr(zi, payload)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compile and verify nullsequitur/albedo ports.")
     parser.add_argument("--check", action="store_true", help="Verify optical bounds, syntax, and fail if outputs are stale.")
+    parser.add_argument("--vsix", type=Path, help="Package dist/vscode/ into a .vsix archive at this path.")
     args = parser.parse_args()
 
     data = json.loads(PALETTE_PATH.read_text(encoding="utf-8"))
@@ -1950,15 +2126,32 @@ def main() -> None:
     outputs = build_outputs(data, audit)
     validate_syntax(outputs)
 
+    if args.vsix:
+        build_vsix(data, outputs, args.vsix)
+        print(f"Packaged VSIX: {args.vsix}")
+        if not args.check:
+            return
+
     if args.check:
         stale: list[str] = []
         for path, expected in outputs.items():
             if not path.exists() or path.read_text(encoding="utf-8") != expected:
                 stale.append(str(path.relative_to(ROOT)))
-        if stale:
-            print("ERROR: Generated artifacts are out of date. Run `python3 scripts/build.py`:", file=sys.stderr)
-            for s in stale:
-                print(f"  - {s}", file=sys.stderr)
+        expected_dist = {p.resolve() for p in outputs if p.is_relative_to(DIST_DIR)}
+        orphans = sorted(
+            str(p.relative_to(ROOT))
+            for p in DIST_DIR.rglob("*")
+            if p.is_file() and p.resolve() not in expected_dist
+        )
+        if stale or orphans:
+            if stale:
+                print("ERROR: Generated artifacts are out of date. Run `python3 scripts/build.py`:", file=sys.stderr)
+                for s in stale:
+                    print(f"  - {s}", file=sys.stderr)
+            if orphans:
+                print("ERROR: Unexpected orphaned files in dist/:", file=sys.stderr)
+                for o in orphans:
+                    print(f"  - {o}", file=sys.stderr)
             sys.exit(1)
         print(f"OK: {len(outputs)} files up to date · WCAG AA (base & surface0), APCA Lc, OKLCH hue locks (±{MAX_HUE_DRIFT_DEG}°), ΔE_OK >= 0.055, selection & button contrast, ANSI 16 chroma retention & JSON/TOML/SVG verified.")
         return

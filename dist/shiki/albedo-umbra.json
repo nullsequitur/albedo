@@ -21,8 +21,9 @@
     "editor.wordHighlightBackground": "#6A98E533",
     "editor.wordHighlightStrongBackground": "#A98AE12E",
     "editor.lineHighlightBackground": "#1E1E2C",
-    "editor.findMatchBackground": "#E5BC6C52",
-    "editor.findMatchHighlightBackground": "#E5BC6C2E",
+    "editor.findMatchBackground": "#E5BC6C33",
+    "editor.findMatchBorder": "#E5BC6C",
+    "editor.findMatchHighlightBackground": "#E5BC6C1F",
     "editorBracketMatch.background": "#A98AE12E",
     "editorBracketMatch.border": "#E5BC6C",
     "editorIndentGuide.background1": "#272739",
@@ -161,12 +162,23 @@
     "class": "#5EC9B7",
     "interface": "#5EC9B7",
     "enum": "#5EC9B7",
+    "struct": "#5EC9B7",
+    "typeParameter": "#5EC9B7",
+    "enumMember": "#E2A25F",
     "namespace": "#5EC9B7",
     "macro": "#9CA1F4",
     "decorator": "#9CA1F4",
     "property": "#61B5EB",
     "parameter": {
       "foreground": "#EF96BE",
+      "italic": true
+    },
+    "selfKeyword": {
+      "foreground": "#C683C7",
+      "italic": true
+    },
+    "selfParameter": {
+      "foreground": "#C683C7",
       "italic": true
     },
     "variable": "#EBEBF5",
@@ -199,7 +211,7 @@
         "storage.modifier",
         "keyword.control",
         "keyword.operator.new",
-        "keyword.operator.logical",
+        "keyword.operator.logical.python",
         "keyword.operator.expression",
         "keyword.operator.wordlike"
       ],
@@ -257,7 +269,7 @@
         "support.function.macro",
         "keyword.control.directive",
         "meta.preprocessor",
-        "meta.attribute",
+        "meta.attribute.rust",
         "storage.modifier.lifetime.rust",
         "entity.name.type.lifetime.rust"
       ],
@@ -344,6 +356,8 @@
       "scope": [
         "support.type.property-name.json",
         "variable.other.property",
+        "meta.attribute.python",
+        "meta.object-literal.key",
         "entity.other.attribute-name"
       ],
       "settings": {
@@ -377,7 +391,7 @@
         "markup.italic"
       ],
       "settings": {
-        "foreground": "#BBBDD5",
+        "foreground": "#EF96BE",
         "fontStyle": "italic"
       }
     },

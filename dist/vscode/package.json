@@ -2,7 +2,7 @@
   "name": "albedo-theme",
   "displayName": "Albedo",
   "description": "Four eclipse-inspired color schemes built on a shared 26-token palette calibrated in OKLCH.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "nullsequitur",
   "license": "MIT",
   "repository": {

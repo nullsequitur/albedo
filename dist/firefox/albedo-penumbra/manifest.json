@@ -1,12 +1,12 @@
 {
   "manifest_version": 2,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "Albedo Penumbra",
   "description": "Outer shadow where light is partly blocked. Lifted dark slate canvas with softer contrast.",
   "browser_specific_settings": {
     "gecko": {
       "id": "albedo-penumbra@nullsequitur.com",
-      "strict_min_version": "60.0"
+      "strict_min_version": "70.0"
     }
   },
   "theme": {
@@ -14,6 +14,7 @@
       "frame": "#151520",
       "frame_inactive": "#1B1B29",
       "toolbar": "#222231",
+      "toolbar_text": "#C1C3DB",
       "tab_text": "#EDEDF6",
       "tab_background_text": "#9EA0BE",
       "tab_line": "#AF92E5",
@@ -40,6 +41,7 @@
       "sidebar_highlight": "#333348",
       "sidebar_highlight_text": "#EDEDF6",
       "ntp_background": "#222231",
+      "ntp_card_background": "#29293A",
       "ntp_text": "#EDEDF6"
     }
   }

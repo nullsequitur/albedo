@@ -11,7 +11,7 @@ Contributions are welcome, especially new application ports and external theme a
 ## Adding a New Port
 
 1. Add an emitter function in `scripts/build.py` reading from `palette/albedo.json` (and `ansi_palette(fl)` / `selection_bg(fl)` where relevant).
-2. Wire the generated file(s) into `build_all()` and `dist/manifest.json` (`files`).
+2. Wire the generated file(s) into `build_outputs()` and `dist/manifest.json` (`files`).
 3. Add installation instructions to `README.md` and `docs/index.html` (`PORT_CATEGORIES`).
 4. Run `python3 scripts/build.py` and verify `python3 scripts/build.py --check` passes cleanly.
 

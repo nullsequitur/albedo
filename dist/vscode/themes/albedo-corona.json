@@ -21,8 +21,9 @@
     "editor.wordHighlightBackground": "#15459229",
     "editor.wordHighlightStrongBackground": "#562E8B24",
     "editor.lineHighlightBackground": "#F6F4F1",
-    "editor.findMatchBackground": "#8C681547",
-    "editor.findMatchHighlightBackground": "#8C681529",
+    "editor.findMatchBackground": "#8C681533",
+    "editor.findMatchBorder": "#8C6815",
+    "editor.findMatchHighlightBackground": "#8C68151F",
     "editorBracketMatch.background": "#562E8B24",
     "editorBracketMatch.border": "#8C6815",
     "editorIndentGuide.background1": "#D9D7D0",
@@ -91,7 +92,7 @@
     "list.highlightForeground": "#562E8B",
     "activityBar.background": "#E5E3DD",
     "activityBar.foreground": "#562E8B",
-    "activityBar.inactiveForeground": "#888785",
+    "activityBar.inactiveForeground": "#54576D",
     "activityBarBadge.background": "#562E8B",
     "activityBarBadge.foreground": "#FFFFFF",
     "badge.background": "#562E8B",
@@ -107,7 +108,7 @@
     "titleBar.activeBackground": "#E5E3DD",
     "titleBar.activeForeground": "#131420",
     "titleBar.inactiveBackground": "#E5E3DD",
-    "titleBar.inactiveForeground": "#6C6F84",
+    "titleBar.inactiveForeground": "#54576D",
     "button.background": "#562E8B",
     "button.foreground": "#FFFFFF",
     "button.secondaryBackground": "#D9D7D0",
@@ -161,12 +162,23 @@
     "class": "#137568",
     "interface": "#137568",
     "enum": "#137568",
+    "struct": "#137568",
+    "typeParameter": "#137568",
+    "enumMember": "#77480C",
     "namespace": "#137568",
     "macro": "#4C4AAB",
     "decorator": "#4C4AAB",
     "property": "#156A98",
     "parameter": {
       "foreground": "#802054",
+      "italic": true
+    },
+    "selfKeyword": {
+      "foreground": "#893B8C",
+      "italic": true
+    },
+    "selfParameter": {
+      "foreground": "#893B8C",
       "italic": true
     },
     "variable": "#131420",
@@ -199,7 +211,7 @@
         "storage.modifier",
         "keyword.control",
         "keyword.operator.new",
-        "keyword.operator.logical",
+        "keyword.operator.logical.python",
         "keyword.operator.expression",
         "keyword.operator.wordlike"
       ],
@@ -257,7 +269,7 @@
         "support.function.macro",
         "keyword.control.directive",
         "meta.preprocessor",
-        "meta.attribute",
+        "meta.attribute.rust",
         "storage.modifier.lifetime.rust",
         "entity.name.type.lifetime.rust"
       ],
@@ -344,6 +356,8 @@
       "scope": [
         "support.type.property-name.json",
         "variable.other.property",
+        "meta.attribute.python",
+        "meta.object-literal.key",
         "entity.other.attribute-name"
       ],
       "settings": {
@@ -377,7 +391,7 @@
         "markup.italic"
       ],
       "settings": {
-        "foreground": "#2C2F45",
+        "foreground": "#802054",
         "fontStyle": "italic"
       }
     },
